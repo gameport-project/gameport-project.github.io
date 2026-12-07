@@ -134,6 +134,8 @@ const MIN_PLAYERS = 3;
    (Nudity, Sexual Content, NSFW, Hentai) still count for a catalog file that has no mark yet. */
 const ADULT_TAGS = new Set([6650, 12095, 24904, 9130]);
 const isAdult = g => g.adult === true || (g.tags || []).some(t => ADULT_TAGS.has(t));
+/** Whether the audience filter keeps this app: every list of the site goes through it, the latest additions included. */
+const adultAllowed = g => state.adult === "only" ? isAdult(g) : state.adult === "hidden" ? !isAdult(g) : true;
 const WORKS_SHARE = 0.75;
 const FAILS_SHARE = 0.25;
 
@@ -298,8 +300,7 @@ function visible(withLevel = true, withCompat = true) {
     if (q && !g.name.toLowerCase().includes(q)) return false;
     if (state.type === "vr" && !g.vr) return false;
     if (state.type === "flat" && g.vr) return false;
-    if (state.adult === "only" && !isAdult(g)) return false;
-    if (state.adult === "hidden" && isAdult(g)) return false;
+    if (!adultAllowed(g)) return false;
     if (state.channels === "test" && !(g.channels && g.channels.length)) return false;
     if (state.channels === "only" && !g.channelOnly) return false;
     const v = standing(g, state.device);
@@ -381,7 +382,7 @@ const LATEST_MAX = 40;
  */
 function latest() {
   return state.games
-    .filter(g => g.androidSince)
+    .filter(g => g.androidSince && adultAllowed(g))
     .sort((a, b) => b.androidSince.localeCompare(a.androidSince) || b.appid - a.appid)
     .slice(0, LATEST_MAX);
 }
@@ -525,6 +526,15 @@ function paint() {
     }
   }
   document.getElementById("grid").innerHTML = list.length ? list.map(card).join("") : emptyList();
+  // The latest additions follow the audience filter too: they are drawn again at each change of it.
+  const track = document.getElementById("track");
+  if (track) {
+    const recent = latest();
+    track.innerHTML = recent.map(card).join("");
+    track.scrollLeft = 0;
+    const section = track.closest(".latest");
+    if (section) section.hidden = !recent.length;
+  }
 }
 
 /* What an empty list says. When a verdict or a compatibility choice is on, the games nobody reported on are left out, so an empty list does not mean that nothing works: the text says so,
