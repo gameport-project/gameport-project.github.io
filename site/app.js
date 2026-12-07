@@ -433,11 +433,11 @@ function renderList() {
         ${group("type", ["all", "vr", "flat"], state.type, typeLabels)}
         ${group("device", DEVICES, state.device, x.devices)}
         ${group("compat", ["all", "works", "issues", "none"], state.compat, x.compat)}
-        ${group("adult", ["all", "only", "hidden"], state.adult, x.adult)}
+        ${group("adult", ["hidden", "all", "only"], state.adult, x.adult)}
         ${hasChannels ? group("channels", ["all", "test", "only"], state.channels, x.channels) : ""}
         ${pick("device", DEVICES, state.device, x.devices, x.deviceLabel)}
         ${pick("compat", ["all", "works", "issues", "none"], state.compat, x.compat, x.compatLabel)}
-        ${pick("adult", ["all", "only", "hidden"], state.adult, x.adult, x.adultLabel)}
+        ${pick("adult", ["hidden", "all", "only"], state.adult, x.adult, x.adultLabel)}
         ${hasChannels ? pick("channels", ["all", "test", "only"], state.channels, x.channels, x.channelsLabel) : ""}
       </div>
     </div>
