@@ -108,6 +108,9 @@ main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 56px; }
 .ch-table th { text-align: left; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 6px 10px 8px; }
 .ch-table td { padding: 10px; border-top: 1px solid var(--line); }
 .ch-table td:first-child { font-weight: 600; }
+.ch-yes { color: #81c784; font-weight: 600; }
+.ch-when { color: var(--muted); font-weight: 400; font-size: 13px; }
+.ch-none td { color: var(--muted); }
 /* A game with a test channel of Steam: at the foot of its picture, on the left, where nothing else is (the tags above and the verdict on the right would hide it). */
 .test-tag { top: auto; bottom: 8px; left: 8px; right: auto; color: #ffb74d; border-color: rgba(255, 183, 77, .55); }
 .dot {

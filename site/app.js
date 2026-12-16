@@ -24,10 +24,11 @@ const TEXTS = {
     latestTitle: "Latest additions", latestLead: "The latest Android versions the catalog has seen.", prev: "Previous", next: "Next",
     adultLabel: "Adult content", adult: { all: "Adult: all", only: "Adult only", hidden: "No adult" },
     channelsLabel: "Test channels", channels: { all: "All versions", test: "With a test channel", only: "Only on a test channel" },
-    testTag: "Test channel", channelsTitle: "Test channels on Steam", channelOnlyBadge: "Android only on a test channel",
-    channelsIntro: "Test versions that Steam offers for this game next to the public one. They can be unfinished. GamePort lets you pick the channel from the game's page.",
-    channelOnlyIntro: "The Android version is not on the public channel, only on these. A test version can be unfinished. GamePort lets you pick the channel from the game's page.",
-    channelName: "Channel", channelUpdated: "Last update",
+    testOnlyTag: "Test only", channelsTitle: "Android versions on Steam", channelOnlyBadge: "Android only on a test channel",
+    channelsIntro: "The Android version is on the public channel and on the test channels below. A test version can be unfinished. GamePort lets you pick the channel from the game's page.",
+    channelOnlyIntro: "The Android version is not on the public channel, only on the test channels below. A test version can be unfinished. GamePort lets you pick the channel from the game's page.",
+    channelName: "Channel", channelAndroid: "Android version", publicChannel: "Public (the normal version)", testSuffix: "test", availableLabel: "Available", noAndroidPublic: "No Android version",
+    sinceDay: "since", updatedDay: "updated",
     demo: "Demo", fullGameGp: "Full game on GamePort", fullGameSteam: "Full game on Steam", demoGp: "Demo on GamePort", demoSteam: "Demo on Steam", demoOf: "Demo of", hasDemo: "A demo is available", tryDemo: "Try the demo",
     search: "Search games", all: "All", vr: "VR", flat: "Flat",
     devices: { all: "All devices", quest: "Quest", pico: "Pico", phone: "Phone", tablet: "Tablet", other: "Other" },
@@ -86,10 +87,11 @@ const TEXTS = {
     latestTitle: "Derniers ajouts", latestLead: "Les dernières versions Android vues par le catalogue.", prev: "Précédent", next: "Suivant",
     adultLabel: "Contenu pour adultes", adult: { all: "Tous publics et adultes", only: "Réservé aux adultes", hidden: "Tous publics" },
     channelsLabel: "Canaux de test", channels: { all: "Toutes les versions", test: "Avec un canal de test", only: "Seulement sur un canal de test" },
-    testTag: "Canal de test", channelsTitle: "Canaux de test sur Steam", channelOnlyBadge: "Android seulement sur un canal de test",
-    channelsIntro: "Des versions de test que Steam propose pour ce jeu à côté de la version publique. Elles peuvent être inachevées. GamePort permet de choisir le canal depuis la page du jeu.",
-    channelOnlyIntro: "La version Android n'est pas sur le canal public, seulement sur ceux-ci. Une version de test peut être inachevée. GamePort permet de choisir le canal depuis la page du jeu.",
-    channelName: "Canal", channelUpdated: "Dernière mise à jour",
+    testOnlyTag: "Test seulement", channelsTitle: "Versions Android sur Steam", channelOnlyBadge: "Android seulement sur un canal de test",
+    channelsIntro: "La version Android est sur le canal public et sur les canaux de test ci-dessous. Une version de test peut être inachevée. GamePort permet de choisir le canal depuis la page du jeu.",
+    channelOnlyIntro: "La version Android n'est pas sur le canal public, seulement sur les canaux de test ci-dessous. Une version de test peut être inachevée. GamePort permet de choisir le canal depuis la page du jeu.",
+    channelName: "Canal", channelAndroid: "Version Android", publicChannel: "Public (la version normale)", testSuffix: "test", availableLabel: "Disponible", noAndroidPublic: "Pas de version Android",
+    sinceDay: "depuis le", updatedDay: "mise à jour le",
     demo: "Démo", fullGameGp: "Jeu complet sur GamePort", fullGameSteam: "Jeu complet sur Steam", demoGp: "Démo sur GamePort", demoSteam: "Démo sur Steam", demoOf: "Démo de", hasDemo: "Une démo est disponible", tryDemo: "Essayer la démo",
     search: "Rechercher un jeu", all: "Tous", vr: "VR", flat: "Plat",
     devices: { all: "Tous les appareils", quest: "Quest", pico: "Pico", phone: "Téléphone", tablet: "Tablette", other: "Autre" },
@@ -355,8 +357,8 @@ function card(g) {
   const v = standing(g, state.device);
   const level = v ? v.level : "none";
   const label = t().levels[level];
-  // A game with a test channel says so on its card; one that has nothing else is told apart from a game announced ahead of release, which is "soon".
-  const testTag = g.channels && g.channels.length ? `<span class="tag test-tag" title="${esc(g.channels.map(c => c.name).join(", "))}">${esc(t().testTag)}</span>` : "";
+  // A game whose Android version is only on a test channel says so on its card (the page says the rest); one that has nothing else is told apart from a game announced ahead of release, which is "soon".
+  const testTag = g.channelOnly ? `<span class="tag test-tag" title="${esc((g.channels || []).map(c => c.name).join(", "))}">${esc(t().testOnlyTag)}</span>` : "";
   return `<a class="card${g.installable ? "" : " soon"}" href="#/g/${g.appid}" aria-label="${esc(g.name)}, ${esc(label)}">
     <div class="art">${picture(g)}
       ${g.vr ? '<span class="tag">VR</span>' : ""}${g.installable || g.channelOnly ? "" : `<span class="tag soon-tag">${esc(t().soon)}</span>`}${testTag}${t().types[g.type] ? `<span class="tag soon-tag">${esc(t().types[g.type])}</span>` : ""}
@@ -581,13 +583,16 @@ function renderGame(id) {
     const only = line.devices && line.devices.length ? ` (${esc(x.onlyOn)} ${esc(line.devices.map(d => d.charAt(0).toUpperCase() + d.slice(1)).join(", "))})` : "";
     return `<p class="warn inline lv-mixed"><span class="warn-mark" aria-hidden="true">${ICONS.mixed}</span><span><strong>${esc(x.headsUp)}</strong>${only}${sep}${esc(why.title[state.lang] ?? why.title.en)}${sep}${esc(why.text[state.lang] ?? why.text.en)}</span></p>`;
   }).join("");
-  // The test channels of Steam that hold an Android build, with the day of their last update; a game that has nothing else says that its version is only there.
+  // Every channel of Steam that holds an Android build, the public one first: a game says where its Android version is (the public channel, test channels, or only those).
   const channelsPanel = g.channels && g.channels.length
     ? `<div class="cols one"><section class="panel channels">
         <h2>${esc(x.channelsTitle)}${g.channelOnly ? ` <span class="lvl lv-mixed">${esc(x.channelOnlyBadge)}</span>` : ""}</h2>
         <p>${esc(g.channelOnly ? x.channelOnlyIntro : x.channelsIntro)}</p>
-        <table class="ch-table"><thead><tr><th>${esc(x.channelName)}</th><th>${esc(x.channelUpdated)}</th></tr></thead>
-          <tbody>${g.channels.map(c => `<tr><td>${esc(c.name)}</td><td>${c.updated ? esc(formatDay(c.updated)) : "—"}</td></tr>`).join("")}</tbody></table>
+        <table class="ch-table"><thead><tr><th>${esc(x.channelName)}</th><th>${esc(x.channelAndroid)}</th></tr></thead>
+          <tbody>
+            <tr${g.channelOnly ? ' class="ch-none"' : ""}><td>${esc(x.publicChannel)}</td><td>${g.channelOnly ? esc(x.noAndroidPublic) : `<span class="ch-yes">${esc(x.availableLabel)}</span>${g.androidSince ? ` <span class="ch-when">${esc(x.sinceDay)} ${esc(formatDay(g.androidSince))}</span>` : ""}`}</td></tr>
+            ${g.channels.map(c => `<tr><td>${esc(c.name)} <span class="ch-when">(${esc(x.testSuffix)})</span></td><td><span class="ch-yes">${esc(x.availableLabel)}</span>${c.updated ? ` <span class="ch-when">${esc(x.updatedDay)} ${esc(formatDay(c.updated))}</span>` : ""}</td></tr>`).join("")}
+          </tbody></table>
       </section></div>`
     : "";
   // What players report and the devices that answered are shown once, under each kind of device, not again under "all devices"; the doubt about few answers under "all devices" when there are several kinds.
