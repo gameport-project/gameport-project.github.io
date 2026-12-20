@@ -62,10 +62,11 @@ const TEXTS = {
       lowest: v => `lowest ${v}`, runs: n => (n === 1 ? "1 run" : `${n} runs`), and: " and ",
       note: "One line for each combination of settings the players ran. Lowest: frames per second during the slowest tenth of the time. Tool such as QGO: the picture size was set by an app or a setting of the device. From players who chose to send it.",
     },
+    verdictTitle: "Player verdict", problemsTitle: "What can go wrong",
     steadyLevel: { good: f => `Steady at ${f} fps`, mid: f => `Mostly steady at ${f} fps`, low: f => `Often drops below ${f} fps` },
     steadyDetail: (pct, n) => `held ${pct}% of the play time, ${n} players`,
     steadyExplain: "Frame rate: how much of the play time the game kept the rate the screen asked for (72, 90 or 120 fps, which players can change), without the headset showing old frames again. From players who chose to send it; each rate is counted apart.",
-    issueLabels: { no_image: "nothing shows", flat_window: "flat window instead of VR", closes: "closes by itself", stuck_loading: "stuck on loading", no_controls: "controls missing or wrong", no_sound: "no sound", no_online: "cannot play online", slow: "slow or stuttering", no_passthrough: "no passthrough", visual: "broken image or colors", other: "something else" },
+    issueLabels: { no_image: "nothing shows", flat_window: "flat window instead of VR", closes: "closes by itself", stuck_loading: "stuck on loading", no_controls: "controls missing or wrong", no_sound: "no sound", no_online: "cannot play online", slow: "slow or stuttering", no_passthrough: "no passthrough", visual: "broken image or colors", other: "other problems" },
     about: "About this game", rating: p => `${p}% of Steam reviews positive`, reviews: n => `${n.toLocaleString("en")} reviews`,
     release: "Released", developer: "Developer", frame: "Steam Frame", deck: "Steam Deck",
     verdicts: { verified: "verified", playable: "playable", unsupported: "unsupported", unknown: "unknown" },
@@ -134,10 +135,11 @@ const TEXTS = {
       lowest: v => `au plus bas ${v}`, runs: n => (n === 1 ? "1 partie" : `${n} parties`), and: " et ",
       note: "Une ligne par combinaison de réglages que les joueurs ont utilisée. Au plus bas : images par seconde pendant le dixième du temps le plus lent. Outil type QGO : la taille de l'image a été imposée par une application ou un réglage de l'appareil. D'après les joueurs qui ont choisi de l'envoyer.",
     },
+    verdictTitle: "Verdict des joueurs", problemsTitle: "Ce qui peut mal tourner",
     steadyLevel: { good: f => `Fluide à ${f} fps`, mid: f => `Plutôt fluide à ${f} fps`, low: f => `Chutes fréquentes sous ${f} fps` },
     steadyDetail: (pct, n) => `tenu ${pct} % du temps de jeu, ${n} joueurs`,
     steadyExplain: "Fluidité : part du temps de jeu où le jeu a tenu la fréquence demandée par l'écran (72, 90 ou 120 fps, que les joueurs peuvent changer), sans que le casque réaffiche d'anciennes images. D'après les joueurs qui ont choisi de l'envoyer ; chaque fréquence est comptée à part.",
-    issueLabels: { no_image: "rien ne s'affiche", flat_window: "fenêtre plate au lieu de la VR", closes: "se ferme tout seul", stuck_loading: "bloqué au chargement", no_controls: "commandes absentes ou fausses", no_sound: "pas de son", no_online: "impossible de jouer en ligne", slow: "lent ou saccadé", no_passthrough: "pas de transparence", visual: "image cassée ou couleurs fausses", other: "autre chose" },
+    issueLabels: { no_image: "rien ne s'affiche", flat_window: "fenêtre plate au lieu de la VR", closes: "se ferme tout seul", stuck_loading: "bloqué au chargement", no_controls: "commandes absentes ou fausses", no_sound: "pas de son", no_online: "impossible de jouer en ligne", slow: "lent ou saccadé", no_passthrough: "pas de transparence", visual: "image cassée ou couleurs fausses", other: "problèmes non référencés" },
     about: "À propos de ce jeu", rating: p => `${p} % d'avis positifs sur Steam`, reviews: n => `${n.toLocaleString("fr")} avis`,
     release: "Sortie", developer: "Développeur", frame: "Steam Frame", deck: "Steam Deck",
     verdicts: { verified: "vérifié", playable: "jouable", unsupported: "non pris en charge", unknown: "inconnu" },
@@ -627,6 +629,77 @@ function wirePerformanceTabs() {
   }));
 }
 
+const RP_ICONS = {
+  works: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
+  offline: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c2.9-2.9 6.8-4 10.6-3.3l1.8-1.8C10.6 4.7 5.4 5.6 1 9zm20 0c-.9-.9-1.9-1.6-3-2.2L16.5 8.3c.9.4 1.7 1 2.5 1.7l2-1zM5 13l2 2a7 7 0 019.2-.7l1.5-1.5A9 9 0 005 13zM2.1 2.1L.7 3.5l5.4 5.4 1.5 1.5 1.5 1.5 8.9 8.9 1.4-1.4L2.1 2.1zM9 17l3 3 3-3a4.2 4.2 0 00-6 0z"/></svg>',
+  fails: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12z"/></svg>',
+  fix: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6l2.3 2.3-4.9 4.9-4-4L2 16.6 3.4 18l6-6 4 4 6.3-6.3L22 12V6z"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 18l2.3-2.3-4.9-4.9-4 4L2 7.4 3.4 6l6 6 4-4 6.3 6.3L22 12v6z"/></svg>',
+};
+// What each problem a player can tick looks like: an icon and a color. A problem that is not listed here is "other".
+const RP_ISSUES = {
+  closes: ["#ef6b6b", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12z"/></svg>'],
+  no_image: ["#c59bff", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7c2.8 0 5 2.2 5 5 0 .6-.1 1.2-.4 1.8l2.9 2.9c1.5-1.3 2.7-2.9 3.5-4.7-1.7-4.4-6-7.5-11-7.5-1.4 0-2.7.3-4 .7l2.2 2.2C10.8 7.1 11.4 7 12 7zM2 4.3l2.3 2.3C2.9 7.7 1.8 9.3 1 11c1.7 4.4 6 7.500 11 7.500 1.500 0 2.900-.3 4.200-.8l3.100 3.100 1.300-1.300L3.300 3 2 4.300zM7.500 9.800l1.500 1.500c0 .2-.1.500-.1.700 0 1.700 1.300 3 3 3 .2 0 .5 0 .7-.1l1.500 1.500c-.7.300-1.400.5-2.200.5-2.800 0-5-2.200-5-5 0-.8.200-1.500.6-2.100z"/></svg>'],
+  visual: ["#ff6fb5", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3 3.5-4.500 4.500 6H5l3.500-4.500z"/></svg>'],
+  slow: ["#f0b24a", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 8.6l-1.200 1.800a8 8 0 01-.2 7.600H5.100A8 8 0 0115.600 6.900l1.800-1.200A10 10 0 003.400 19a2 2 0 001.700 1h13.800a2 2 0 001.700-1 10 10 0 00-.2-10.400zm-9.800 6.800a2 2 0 002.800 0l5.700-8.500-8.500 5.700a2 2 0 000 2.800z"/></svg>'],
+  other: ["#9aa4b5", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18h2v-2h-2v2zm1-16a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm0-14a4 4 0 00-4 4h2a2 2 0 114 0c0 2-3 1.800-3 5h2c0-2.200 3-2.500 3-5a4 4 0 00-4-4z"/></svg>'],
+};
+const RP_DEFAULT_ISSUE = ["#ef6b6b", RP_ISSUES.closes[1]];
+const RP_DOT = { works: "g", offline: "a", mixed: "a", fails: "r", incompatible: "r", none: "n" };
+
+/**
+ * What the players report, one tab for each kind of device that answered: the verdict as one bar (with the counts in it), what went wrong, when it was fixed or is trending, and the
+ * devices folded. [kinds] come from renderGame. What the developer's list says is shown as banners: what only warns, and what is not for one kind of device, above the panel; what blocks
+ * one kind of device, at the top of its tab.
+ */
+function reportsPanel(g, kinds, overall, kindsAnswered, noteOf, blockedNow, warningsNow) {
+  const x = t();
+  const kindOf = line => (line.devices || []).map(kindOfName);
+  const tabKinds = new Set(kinds.map(k => k.d));
+  // A line that names kinds that have no tab here is shown above, like one that names none.
+  const inTab = line => kindOf(line).length && kindOf(line).some(d => tabKinds.has(d));
+  const above = [...blockedNow.filter(l => !inTab(l)).map(l => noteOf(l, true)), ...warningsNow.map(l => noteOf(l, false))].join("");
+  const title = `<h2>${esc(x.reports)}${overall ? ` <span class="lvl lv-${overall.level}">${ICONS[overall.level]}${esc(x.levels[overall.level])}</span>` : ""}</h2>`;
+  const unreliableOverall = overall && overall.unreliable ? `<p class="warn inline"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</p>` : "";
+  const notYet = g.installable || g.channelOnly ? "" : `<p>${esc(x.notYet)}</p>`;
+  if (!kinds.length) return `${above ? `<div class="rp-above">${above}</div>` : ""}<div class="cols one"><section class="panel">${title}<p>${esc(x.reportsNone)}</p>${notYet}</section></div>`;
+  const blockedFor = k => blockedNow.filter(l => !kindOf(l).length ? false : kindOf(l).includes(k.d));
+  const levelOf = k => (blockedNow.some(l => !kindOf(l).length || kindOf(l).includes(k.d)) ? "incompatible" : k.level);
+  const panel = (k, i) => {
+    const level = levelOf(k);
+    const c = k.c;
+    const segments = [["works", c.works], ["offline", c.offlineOnly], ["fails", c.fails]].filter(([, n]) => n);
+    const bar = segments.map(([key, n]) => `<div class="rp-s ${key}" style="flex:${n} 1 0">${RP_ICONS[key === "offline" ? "offline" : key === "fails" ? "fails" : "works"]}<b>${n}</b></div>`).join("");
+    const legend = segments.map(([key]) => `<span class="${key}"><i></i><em>${esc(x.countNames[key])}</em></span>`).join("");
+    const issues = [...k.reported].sort((a, b) => (a[0] === "other") - (b[0] === "other") || b[1] - a[1]);
+    const tiles = issues.map(([code, n]) => {
+      const [color, icon] = RP_ISSUES[code] ?? (code === "other" ? RP_ISSUES.other : RP_DEFAULT_ISSUE);
+      return `<span class="rp-tile" style="--k:${color}"><span class="rp-ti">${icon}</span><b>${n}</b><span>${esc(x.issueLabels[code] ?? code)}</span></span>`;
+    }).join("");
+    const pills = k.fixedNote;
+    const doubt = k.v && k.v.unreliable && kindsAnswered < 2 ? `<span class="warn"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</span>` : "";
+    return `<div class="rp-p" role="tabpanel" data-i="${i}"${i ? " hidden" : ""}>${blockedFor(k).map(l => noteOf(l, true)).join("")}
+      <div class="rp-v"><div class="rp-vh"><span>${esc(x.verdictTitle)}</span><span class="lvl lv-${level}">${ICONS[level === "incompatible" ? "fails" : level]}${esc(x.levels[level])}</span></div><div class="rp-b">${bar}</div><div class="rp-n">${legend}</div>${doubt}</div>
+      ${tiles || pills ? `<div class="rp-q"><span>${esc(x.problemsTitle)}</span>${pills ? `<span class="rp-pills">${pills}</span>` : ""}</div>` : ""}
+      ${tiles ? `<div class="rp-tiles">${tiles}</div>` : ""}
+      ${k.models}</div>`;
+  };
+  const tabs = kinds.length > 1
+    ? `<div class="rp-tabs" role="tablist">${kinds.map((k, i) => `<button type="button" class="rp-tab" role="tab" data-i="${i}" aria-selected="${i === 0}"><i class="rp-d ${RP_DOT[levelOf(k)] || "n"}"></i>${esc(x.devices[k.d])}</button>`).join("")}</div>`
+    : "";
+  return `${above ? `<div class="rp-above">${above}</div>` : ""}<div class="cols one"><section class="panel rp">${title}${unreliableOverall}${tabs}${kinds.map(panel).join("")}${notYet}</section></div>`;
+}
+
+/** Switches the kind of device shown under the tabs of the reports panel. */
+function wireReportTabs() {
+  const view = document.getElementById("view");
+  view.querySelectorAll(".rp-tab").forEach(tab => tab.addEventListener("click", () => {
+    view.querySelectorAll(".rp-tab").forEach(o => o.setAttribute("aria-selected", String(o === tab)));
+    view.querySelectorAll(".rp-p").forEach(p => { p.hidden = p.dataset.i !== tab.dataset.i; });
+  }));
+}
+
 function renderGame(id) {
   const x = t();
   const view = document.getElementById("view");
@@ -645,17 +718,16 @@ function renderGame(id) {
   const steamLinks = [...demos.map(d => steamBtn(d.appid, x.demoSteam)), ...(g.parent ? [steamBtn(g.parent, x.fullGameSteam)] : [])].join("");
   const gameportLinks = [...demos.map(d => gameportBtn(d.appid, x.demoGp)), ...(parent ? [gameportBtn(parent.appid, x.fullGameGp)] : [])].join("");
   const sep = state.lang === "fr" ? " : " : ": ";
-  const blockedNote = blockedLines(g.appid, state.device).map(line => {
+  // A line of the developer's list as a banner: red for a game that does not run, orange for what is only to be known.
+  const noteOf = (line, blocked) => {
     const why = state.reasons[line.reason];
     if (!why) return "";
     const only = line.devices && line.devices.length ? ` (${esc(x.onlyOn)} ${esc(line.devices.map(d => d.charAt(0).toUpperCase() + d.slice(1)).join(", "))})` : "";
-    return `<p class="warn inline lv-incompatible"><span class="warn-mark" aria-hidden="true">${ICONS.fails}</span><span><strong>${esc(x.levels.incompatible)}</strong>${only}${sep}${esc(why.title[state.lang] ?? why.title.en)}${sep}${esc(why.text[state.lang] ?? why.text.en)}</span></p>`;
-  }).join("") + warningLines(g.appid, state.device).map(line => {
-    const why = state.reasons[line.reason];
-    if (!why) return "";
-    const only = line.devices && line.devices.length ? ` (${esc(x.onlyOn)} ${esc(line.devices.map(d => d.charAt(0).toUpperCase() + d.slice(1)).join(", "))})` : "";
-    return `<p class="warn inline lv-mixed"><span class="warn-mark" aria-hidden="true">${ICONS.mixed}</span><span><strong>${esc(x.headsUp)}</strong>${only}${sep}${esc(why.title[state.lang] ?? why.title.en)}${sep}${esc(why.text[state.lang] ?? why.text.en)}</span></p>`;
-  }).join("");
+    const title = blocked ? x.levels.incompatible : x.headsUp;
+    return `<div class="rp-ban ${blocked ? "inc" : "wrn"}"><span class="rp-bi" aria-hidden="true">${blocked ? ICONS.fails : ICONS.mixed}</span><span><b>${esc(title)}</b>${only}${sep}${esc(why.title[state.lang] ?? why.title.en)}${sep}${esc(why.text[state.lang] ?? why.text.en)}</span></div>`;
+  };
+  const blockedLinesNow = blockedLines(g.appid, state.device);
+  const warningLinesNow = warningLines(g.appid, state.device);
   // Every channel of Steam that holds an Android build, the public one first: a game says where its Android version is (the public channel, test channels, or only those).
   const channelsPanel = g.channels && g.channels.length
     ? `<div class="cols one"><section class="panel channels">
@@ -673,7 +745,7 @@ function renderGame(id) {
   const kindsAnswered = DEVICES.filter(d => d !== "all" && countsFor(g.appid, d)).length;
   // The totals for all devices are not a card of their own: each kind of device has its own, and with several the overall verdict sits in the title of the section.
   const overall = kindsAnswered >= 2 ? verdict(countsFor(g.appid, "all")) : null;
-  const rows = DEVICES.map(d => {
+  const kinds = DEVICES.map(d => {
     if (d === "all") return null;
     const c = countsFor(g.appid, d);
     if (!c) return null;
@@ -686,14 +758,11 @@ function renderGame(id) {
     const turn = state.summary.get(g.appid)?.devices?.[d]?.turn;
     const turnText = turn ? x.turn(turn) : "";
     const trend = state.summary.get(g.appid)?.devices?.[d]?.trend;
-    const trendNote = trend ? `<span class="nums trend ${esc(trend.dir)}">${esc(x.trend(trend))}</span>` : "";
+    const trendNote = trend ? `<span class="rp-trend ${esc(trend.dir)}">${trend.dir === "up" ? RP_ICONS.up : RP_ICONS.down}${esc(x.trend(trend))}</span>` : "";
     const fixedNote = (turnText
-      ? `<span class="nums">${esc(turnText)}</span>`
-      : fixes.map(f => `<span class="nums">${esc(x.fixed(f.day, f.version))}</span>`).join("")) + trendNote;
+      ? `<span class="rp-fix">${RP_ICONS.fix}${esc(turnText)}</span>`
+      : fixes.map(f => `<span class="rp-fix">${RP_ICONS.fix}${esc(x.fixed(f.day, f.version))}</span>`).join("")) + trendNote;
     const reported = d === "all" ? [] : issuesFor(g.appid, d);
-    const issuesNote = reported.length
-      ? `<div class="issues"><div class="issues-title">${esc(x.issuesTitle)}</div><div class="issues-list">${reported.map(([code, n]) => `<span class="issue">${esc(x.issueLabels[code] ?? code)}${n > 1 ? `<b>${n}</b>` : ""}</span>`).join("")}</div></div>`
-      : "";
     // One line per device that answered, folded: what each said and the problems it ticked.
     const answered = modelsFor(g.appid, d);
     const shownModels = answered.slice(0, MAX_MODELS_SHOWN);
@@ -706,13 +775,7 @@ function renderGame(id) {
     const models = answered.length
       ? `<details class="by-model"><summary>${esc(x.modelsTitle)} (${answered.length})</summary>${shownModels.map(modelRow).join("")}${answered.length > shownModels.length ? `<div class="mmore">${esc(x.moreModels(answered.length - shownModels.length))}</div>` : ""}${answered.some(e => e.perf) ? `<div class="mmore steady-explain">${esc(x.steadyExplain)}</div>` : ""}</details>`
       : "";
-    return `<div class="row st-${level}"><span class="who">${esc(x.devices[d])}</span>
-      <span class="lvl lv-${level}">${ICONS[level]}${esc(x.levels[level])}</span>
-      <span class="counts">${[["works", c.works], ["offline", c.offlineOnly], ["fails", c.fails]].filter(([, n]) => n).map(([k, n]) => `<span class="tally c-${k}"><i></i>${esc(x.countNames[k])} <b>${n}</b></span>`).join("")}</span>
-      ${fixedNote}
-      ${issuesNote}
-      ${models}
-      ${v && v.unreliable && kindsAnswered < 2 ? `<span class="warn"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</span>` : ""}</div>`;
+    return { d, level, c, v, fixedNote, reported, models };
   }).filter(Boolean);
   const verdictLabel = k => x.verdicts[k] ?? k;
   const pills = [
@@ -740,17 +803,11 @@ function renderGame(id) {
         <div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div></div>
     </section>
     <section class="panel how"><h2>${esc(x.howTitle)}</h2><p>${esc(x.how)}</p></section>
-    <div class="cols one">
-      <section class="panel"><h2>${esc(x.reports)}${overall ? ` <span class="lvl lv-${overall.level}">${ICONS[overall.level]}${esc(x.levels[overall.level])}</span>` : ""}</h2>
-        ${overall && overall.unreliable ? `<p class="warn inline"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</p>` : ""}
-        ${blockedNote}
-        ${rows.length ? `<div class="rows">${rows.join("")}</div>` : `<p>${esc(x.reportsNone)}</p>`}
-        ${g.installable || g.channelOnly ? "" : `<p>${esc(x.notYet)}</p>`}
-      </section>
-    </div>
+    ${reportsPanel(g, kinds, overall, kindsAnswered, noteOf, blockedLinesNow, warningLinesNow)}
     ${performancePanel(g.appid)}
     ${channelsPanel}`;
   wirePerformanceTabs();
+  wireReportTabs();
   window.scrollTo(0, 0);
 }
 
