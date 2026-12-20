@@ -448,3 +448,5 @@ button.tally:focus-visible { outline: 2px solid var(--text); outline-offset: 2px
 .pf-note { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
 @media (max-width: 520px) { .pf-panel { grid-template-columns: 1fr; } }
 .panel.pf { margin-top: 20px; }
+.trend.up { color: var(--works); }
+.trend.down { color: var(--mixed); }

@@ -50,6 +50,7 @@ const TEXTS = {
     unreliable: "Few answers so far: the result may not be reliable.",
     countNames: { works: "Works", offline: "Offline only", fails: "Does not work" },
     fixed: (day, version) => version ? `Fixed in ${version}` : `Fixed on ${day}`,
+    trend: t => (t.dir === "up" ? `Works better since ${t.since}` : `Works less well since ${t.since}`),
     turn: t => turnWords(t, `Broke in ${t.brokeIn}`, `Fixed in ${t.fixedIn}`, `still works in ${t.stillIn}`),
     issuesTitle: "Problems reported by users:",
     modelsTitle: "Detail by device", unknownModel: "Device not specified", moreModels: n => `${n} more`,
@@ -121,6 +122,7 @@ const TEXTS = {
     unreliable: "Peu de réponses pour l'instant : le résultat peut ne pas être fiable.",
     countNames: { works: "Fonctionne", offline: "Hors ligne seulement", fails: "Ne fonctionne pas" },
     fixed: (day, version) => version ? `Réglé en ${version}` : `Réglé le ${day}`,
+    trend: t => (t.dir === "up" ? `Fonctionne mieux depuis ${t.since}` : `Fonctionne moins bien depuis ${t.since}`),
     turn: t => turnWords(t, `Régression en ${t.brokeIn}`, `Réglé en ${t.fixedIn}`, `fonctionne encore en ${t.stillIn}`),
     issuesTitle: "Problèmes remontés par les utilisateurs :",
     modelsTitle: "Détail par appareil", unknownModel: "Appareil non précisé", moreModels: n => `${n} autres`,
@@ -683,9 +685,11 @@ function renderGame(id) {
     // What the history of the answers says (a player who did not get it to work and then did, in which version): it replaces the day the developer marked it as solved.
     const turn = state.summary.get(g.appid)?.devices?.[d]?.turn;
     const turnText = turn ? x.turn(turn) : "";
-    const fixedNote = turnText
+    const trend = state.summary.get(g.appid)?.devices?.[d]?.trend;
+    const trendNote = trend ? `<span class="nums trend ${esc(trend.dir)}">${esc(x.trend(trend))}</span>` : "";
+    const fixedNote = (turnText
       ? `<span class="nums">${esc(turnText)}</span>`
-      : fixes.map(f => `<span class="nums">${esc(x.fixed(f.day, f.version))}</span>`).join("");
+      : fixes.map(f => `<span class="nums">${esc(x.fixed(f.day, f.version))}</span>`).join("")) + trendNote;
     const reported = d === "all" ? [] : issuesFor(g.appid, d);
     const issuesNote = reported.length
       ? `<div class="issues"><div class="issues-title">${esc(x.issuesTitle)}</div><div class="issues-list">${reported.map(([code, n]) => `<span class="issue">${esc(x.issueLabels[code] ?? code)}${n > 1 ? `<b>${n}</b>` : ""}</span>`).join("")}</div></div>`
