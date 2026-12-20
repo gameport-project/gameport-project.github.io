@@ -53,6 +53,14 @@ const TEXTS = {
     turn: t => turnWords(t, `Broke in ${t.brokeIn}`, `Fixed in ${t.fixedIn}`, `still works in ${t.stillIn}`),
     issuesTitle: "Problems reported by users:",
     modelsTitle: "Detail by device", unknownModel: "Device not specified", moreModels: n => `${n} more`,
+    perf: {
+      title: "Performance", good: "Runs well on", mid: "Some drops on", bad: "Frequent drops on", unknown: "Device not named",
+      state: { good: "Smooth", mid: "Some drops", bad: "Frequent drops" }, at: hz => `${hz} Hz`, other: "Other devices",
+      size: { default: "default", forced: "tool such as QGO" }, percent: p => `${p}%`,
+      sharpening: { on: "sharpening on", low: "sharpening low", medium: "sharpening medium", high: "sharpening high" },
+      lowest: v => `lowest ${v}`, runs: n => (n === 1 ? "1 run" : `${n} runs`), and: " and ",
+      note: "One line for each combination of settings the players ran. Lowest: frames per second during the slowest tenth of the time. Tool such as QGO: the picture size was set by an app or a setting of the device. From players who chose to send it.",
+    },
     steadyLevel: { good: f => `Steady at ${f} fps`, mid: f => `Mostly steady at ${f} fps`, low: f => `Often drops below ${f} fps` },
     steadyDetail: (pct, n) => `held ${pct}% of the play time, ${n} players`,
     steadyExplain: "Frame rate: how much of the play time the game kept the rate the screen asked for (72, 90 or 120 fps, which players can change), without the headset showing old frames again. From players who chose to send it; each rate is counted apart.",
@@ -116,6 +124,14 @@ const TEXTS = {
     turn: t => turnWords(t, `Régression en ${t.brokeIn}`, `Réglé en ${t.fixedIn}`, `fonctionne encore en ${t.stillIn}`),
     issuesTitle: "Problèmes remontés par les utilisateurs :",
     modelsTitle: "Détail par appareil", unknownModel: "Appareil non précisé", moreModels: n => `${n} autres`,
+    perf: {
+      title: "Performances", good: "Tourne bien sur", mid: "Quelques chutes sur", bad: "Chutes fréquentes sur", unknown: "Device not named",
+      state: { good: "Fluide", mid: "Quelques chutes", bad: "Chutes fréquentes" }, at: hz => `${hz} Hz`, other: "Autres appareils",
+      size: { default: "défaut", forced: "outil type QGO" }, percent: p => `${p} %`,
+      sharpening: { on: "netteté active", low: "netteté faible", medium: "netteté moyenne", high: "netteté forte" },
+      lowest: v => `au plus bas ${v}`, runs: n => (n === 1 ? "1 partie" : `${n} parties`), and: " et ",
+      note: "Une ligne par combinaison de réglages que les joueurs ont utilisée. Au plus bas : images par seconde pendant le dixième du temps le plus lent. Outil type QGO : la taille de l'image a été imposée par une application ou un réglage de l'appareil. D'après les joueurs qui ont choisi de l'envoyer.",
+    },
     steadyLevel: { good: f => `Fluide à ${f} fps`, mid: f => `Plutôt fluide à ${f} fps`, low: f => `Chutes fréquentes sous ${f} fps` },
     steadyDetail: (pct, n) => `tenu ${pct} % du temps de jeu, ${n} joueurs`,
     steadyExplain: "Fluidité : part du temps de jeu où le jeu a tenu la fréquence demandée par l'écran (72, 90 ou 120 fps, que les joueurs peuvent changer), sans que le casque réaffiche d'anciennes images. D'après les joueurs qui ont choisi de l'envoyer ; chaque fréquence est comptée à part.",
@@ -158,7 +174,7 @@ const STEAM_ICON = '<svg class="st" viewBox="0 0 24 24" fill="currentColor" aria
 
 const DISCORD_ICON = '<svg class="dc" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>';
 
-const state = { lang: "en", games: [], byId: new Map(), summary: new Map(), incompatible: new Map(), reasons: {}, type: "all", device: "all", compat: "all", adult: "hidden", channels: "all", sort: "reports", query: "", level: null };
+const state = { lang: "en", games: [], byId: new Map(), summary: new Map(), performance: new Map(), incompatible: new Map(), reasons: {}, type: "all", device: "all", compat: "all", adult: "hidden", channels: "all", sort: "reports", query: "", level: null };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const t = () => TEXTS[state.lang];
@@ -554,6 +570,61 @@ function emptyList() {
   return `<div class="compat-empty">${left ? `<strong>${esc(c.title)}</strong><p>${esc(c.text)}</p><p>${esc(c.hidden(left))}</p>` : `<p>${esc(c.allReported)}</p>`}<div class="actions">${showNone}${remove}</div></div>`;
 }
 
+const PERF_ICONS = {
+  size: '<svg viewBox="0 0 24 24"><path d="M19 12h-2v3h-3v2h5v-5zM7 9h3V7H5v5h2V9zm14-6H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16.01H3V4.99h18v14.02z"/></svg>',
+  rate: '<svg viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 01-.22 7.58H5.07A8 8 0 0115.58 6.85l1.85-1.23A10 10 0 003.35 19a2 2 0 001.72 1h13.85a2 2 0 001.74-1 10 10 0 00-.27-10.44zm-9.79 6.84a2 2 0 002.83 0l5.66-8.49-8.49 5.66a2 2 0 000 2.83z"/></svg>',
+  sharp: '<svg viewBox="0 0 24 24"><path d="M12 3v2c3.86 0 7 3.14 7 7s-3.14 7-7 7v2c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 4v2c1.65 0 3 1.35 3 3s-1.35 3-3 3v2c2.76 0 5-2.24 5-5s-2.24-5-5-5zM5 8a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm0 5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>',
+  device: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8a3 3 0 013-3h12a3 3 0 013 3v6a3 3 0 01-3 3h-3.2l-1.3-2.2h-3L9.2 17H6a3 3 0 01-3-3z"/></svg>',
+};
+const PERF_CLASS = { good: "g", mid: "a", bad: "r" };
+
+/**
+ * How the game ran on each device, from the runs players chose to send (the relay groups them): a sentence that says where it runs well and where it drops, one colored tile for each device,
+ * then, under a tab for each brand, a card for each device with a line for each combination of settings (picture size, rate, sharpening when it was on). Empty when no run was sent.
+ */
+function performancePanel(appId) {
+  const x = t().perf;
+  const brands = (state.performance.get(appId) || []).map(b => ({ ...b, devices: b.devices.map(d => ({ ...d, name: d.name || x.unknown })) }));
+  if (!brands.length) return "";
+  const devices = brands.flatMap(b => b.devices);
+  const names = (list) => {
+    const joined = list.length > 1 ? `${list.slice(0, -1).join(", ")}${x.and}${list[list.length - 1]}` : list[0];
+    return joined;
+  };
+  const groups = { good: [], mid: [], bad: [] };
+  for (const d of devices) {
+    if (!groups[d.state]) continue;
+    groups[d.state].push(`${d.name}${d.other ? ` (${x.at(d.hz)})` : ""}`);
+    if (d.other && groups[d.other.state]) groups[d.other.state].push(`${d.name} (${x.at(d.other.hz)})`);
+  }
+  const verdict = ["good", "mid", "bad"].filter(k => groups[k].length).map(k => `<b class="${PERF_CLASS[k]}">${esc(x[k])}</b> ${esc(names(groups[k]))}.`).join(" ");
+  const tile = d => `<div class="pf-tile ${PERF_CLASS[d.state] || "g"}"><div class="ico">${PERF_ICONS.device}</div><div class="nm">${esc(d.name)}</div>`
+    + `<div class="st">${esc(x.state[d.state] || "")}${d.other ? ` ${esc(x.at(d.hz))}` : ""}</div>${d.other ? `<div class="hn">${esc(x.state[d.other.state])} ${esc(x.at(d.other.hz))}</div>` : ""}</div>`;
+  const row = l => {
+    const size = l.size === "custom" ? x.percent(l.percent) : x.size[l.size];
+    const low = l.low[0] === l.low[1] ? l.low[0] : `${l.low[0]}\u2013${l.low[1]}`;
+    return `<div class="pf-row ${PERF_CLASS[l.state] || "g"}"><div class="pf-fps"><b>${l.fps}</b><span>fps</span></div>`
+      + `<div class="pf-pills"><i class="k1">${PERF_ICONS.size}${esc(`${l.w}\u00d7${l.h} \u00b7 ${size}`)}</i><i class="k2">${PERF_ICONS.rate}${esc(x.at(l.hz))}</i>${l.sharpening && x.sharpening[l.sharpening] ? `<i class="k3">${PERF_ICONS.sharp}${esc(x.sharpening[l.sharpening])}</i>` : ""}</div>`
+      + `<div class="pf-low">${esc(x.lowest(low))}<em>${esc(x.runs(l.n))}</em></div></div>`;
+  };
+  const card = d => `<div class="pf-card"><h3>${esc(d.name)}</h3>${d.lines.map(row).join("")}</div>`;
+  const brandName = b => (b.brand === "Other devices" ? x.other : b.brand);
+  const tabs = brands.length > 1
+    ? `<div class="pf-tabs" role="tablist">${brands.map((b, i) => `<button type="button" class="pf-tab" role="tab" data-i="${i}" aria-selected="${i === 0}">${esc(brandName(b))}<span class="tc">${b.devices.length}</span><span class="tv">${b.devices.slice(0, 5).map(d => `<i class="${PERF_CLASS[d.state] || "g"}"></i>`).join("")}</span></button>`).join("")}</div>`
+    : "";
+  const panels = brands.map((b, i) => `<div class="pf-panel" data-i="${i}"${i ? " hidden" : ""}>${b.devices.map(card).join("")}</div>`).join("");
+  return `<section class="panel pf"><h2>${esc(x.title)}</h2><p class="pf-verdict">${verdict}</p><div class="pf-tiles">${devices.map(tile).join("")}</div>${tabs}${panels}<p class="pf-note">${esc(x.note)}</p></section>`;
+}
+
+/** Switches the brand shown under the tabs of the performance panel. */
+function wirePerformanceTabs() {
+  const view = document.getElementById("view");
+  view.querySelectorAll(".pf-tab").forEach(tab => tab.addEventListener("click", () => {
+    view.querySelectorAll(".pf-tab").forEach(o => o.setAttribute("aria-selected", String(o === tab)));
+    view.querySelectorAll(".pf-panel").forEach(p => { p.hidden = p.dataset.i !== tab.dataset.i; });
+  }));
+}
+
 function renderGame(id) {
   const x = t();
   const view = document.getElementById("view");
@@ -673,7 +744,9 @@ function renderGame(id) {
         ${g.installable || g.channelOnly ? "" : `<p>${esc(x.notYet)}</p>`}
       </section>
     </div>
+    ${performancePanel(g.appid)}
     ${channelsPanel}`;
+  wirePerformanceTabs();
   window.scrollTo(0, 0);
 }
 
@@ -700,10 +773,11 @@ function pickLanguage() {
 }
 
 async function load() {
-  const [catalog, summary, incompatible] = await Promise.all([
+  const [catalog, summary, incompatible, performance] = await Promise.all([
     fetch("data/catalog.json").then(r => r.json()),
     fetch("data/summary.json").then(r => r.json()).catch(() => ({ games: [] })),
     fetch("data/incompatible.json").then(r => r.json()).catch(() => ({ games: [] })),
+    fetch("data/performance.json").then(r => r.json()).catch(() => ({ games: {} })),
   ]);
   if (!catalog.apps || !catalog.apps.length) throw new Error("the catalog is empty");
   // Everything whose Android version is published (games, demos, betas, applications): the ones that are only announced are not listed.
@@ -711,6 +785,7 @@ async function load() {
   state.games = catalog.apps.filter(a => a.installable || a.channelOnly);
   state.byId = new Map(catalog.apps.map(a => [a.appid, a]));
   state.summary = new Map((summary.games || []).map(g => [g.appId, g]));
+  state.performance = new Map(Object.entries(performance.games || {}).map(([id, brands]) => [Number(id), brands]));
   state.incompatible = new Map();
   for (const g of incompatible.games || []) state.incompatible.set(g.appId, [...(state.incompatible.get(g.appId) || []), g]);
   state.reasons = incompatible.reasons || {};

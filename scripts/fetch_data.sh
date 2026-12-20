@@ -6,10 +6,11 @@
 set -euo pipefail
 local_catalog=0
 summary_path=/summary
+performance_path=/performance
 for argument in "$@"; do
   case "$argument" in
     --local) local_catalog=1 ;;
-    --test) summary_path=/test/summary ;;
+    --test) summary_path=/test/summary; performance_path=/test/performance ;;
     *) echo "unknown option: $argument" >&2; exit 2 ;;
   esac
 done
@@ -21,6 +22,8 @@ else
   curl -fsS --retry 3 "https://raw.githubusercontent.com/gameport-project/gameport-catalog/main/v1/catalog.json" -o "$here/site/data/catalog.json"
 fi
 curl -fsS --retry 3 "https://gameport-relay.gameport.workers.dev$summary_path" -o "$here/site/data/summary.json"
+# How the games ran on each device: if the relay does not give it yet (it is newer than some deployments), the site simply shows none.
+curl -fsS --retry 3 "https://gameport-relay.gameport.workers.dev$performance_path" -o "$here/site/data/performance.json" || echo '{"v":1,"games":{}}' > "$here/site/data/performance.json"
 curl -fsS --retry 3 "https://gameport-relay.gameport.workers.dev/incompatible?v=2" -o "$here/site/data/incompatible.json"
 python3 - "$here/site/data" <<'PY'
 import json, sys
