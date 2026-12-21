@@ -658,9 +658,9 @@ function reportsPanel(g, kinds, overall, kindsAnswered, noteOf, blockedNow, warn
     const more = k.answered.length - shown.length;
     const models = shown.length ? `<div class="pf-tiles">${shown.map(e => modelTile(e, blocked)).join("")}</div>${more > 0 ? `<p class="rp-more">${esc(x.moreModels(more))}</p>` : ""}` : "";
     const doubt = k.v && k.v.unreliable && kindsAnswered < 2 ? `<p class="warn inline"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</p>` : "";
-    return `<div class="rp-blk" tabindex="0" role="button" aria-expanded="false"><div class="rp-bh"><h3>${esc(x.devices[k.d])}</h3><span class="lvl lv-${level}">${ICONS[level === "incompatible" ? "fails" : level]}${esc(x.levels[level])}</span><span class="rp-sp"></span>${k.fixedNote}${trend}</div>`
+    return `<div class="rp-blk" tabindex="0" role="button" aria-expanded="false"><div class="rp-bh"><h3>${esc(x.devices[k.d])}</h3><span class="lvl lv-${level}">${ICONS[level === "incompatible" ? "fails" : level]}${esc(x.levels[level])}</span><span class="rp-sp"></span>${k.fixedNote}${trend}<button type="button" class="rp-toggle" aria-expanded="false"><span class="t-more">${esc(x.seeDetails)}</span><span class="t-less">${esc(x.hideDetails)}</span><span class="rp-chev" aria-hidden="true"></span></button></div>`
       + `${models}<div class="rp-fold"><div class="rp-fold-in"><div class="rp-b">${bar}</div><div class="rp-n">${legend}</div>${k.stale ? `<p class="rp-stale">${esc(x.stale(k.stale, x.devices[k.d]))}</p>` : ""}${doubt}`
-      + `${problems ? `<div class="rp-q"><span>${esc(x.problemsTitle)}</span></div><div class="rp-tiles">${problems}</div>` : ""}</div></div><button type="button" class="rp-toggle" aria-expanded="false"><span class="t-more">${esc(x.seeDetails)}</span><span class="t-less">${esc(x.hideDetails)}</span><span class="rp-chev" aria-hidden="true"></span></button></div>`;
+      + `${problems ? `<div class="rp-q"><span>${esc(x.problemsTitle)}</span></div><div class="rp-tiles">${problems}</div>` : ""}</div></div></div>`;
   };
   // Right under the sentence, only when votes report a controls problem: it is often fixable in the app's controller options.
   const hasControls = kinds.some(k => (k.c.worksControls ?? 0) > 0 || k.reported.some(([code]) => code === "no_controls"));

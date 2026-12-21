@@ -496,7 +496,7 @@ button.tally:focus-visible { outline: 2px solid var(--text); outline-offset: 2px
 .rp-fold-in { overflow: hidden; min-height: 0; }
 .rp-blk.open .rp-fold, .rp-blk:focus-visible .rp-fold { grid-template-rows: 1fr; }
 @media (hover: hover) { .rp-blk:not(.shut):hover .rp-fold { grid-template-rows: 1fr; } }
-.rp-toggle { display: flex; align-items: center; gap: 8px; margin: 14px auto 0; padding: 7px 16px; border-radius: 99px; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid var(--line); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.rp-toggle { display: flex; align-items: center; gap: 8px; margin: 0; padding: 5px 14px; border-radius: 99px; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid var(--line); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
 .rp-blk:hover .rp-toggle, .rp-toggle:focus-visible { color: var(--text); border-color: #5aa9ff; background: rgba(90,169,255,.12); }
 .rp-toggle .t-less { display: none; }
 .rp-chev { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .35s ease; flex: none; }
