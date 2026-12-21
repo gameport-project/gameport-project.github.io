@@ -48,24 +48,24 @@ const TEXTS = {
     headsUp: "To know",
     reports: "What players report", reportsNone: "No player has said anything about this game yet.",
     unreliable: "Few answers so far: the result may not be reliable.",
-    countNames: { works: "Works", offline: "Offline only", fails: "Does not work" },
+    countNames: { works: "Works", controls: "Works, but not the controls", offline: "Offline only", fails: "Does not work" },
     fixed: (day, version) => version ? `Fixed in ${version}` : `Fixed on ${day}`,
     trend: t => (t.dir === "up" ? `Works better since ${t.since}` : `Works less well since ${t.since}`),
+    stale: (t, name) => `${t.old} of ${t.total} negative votes on ${name} predate ${t.since}, maybe out of date.`,
+    recapVerb: { works: "Works on", offline: "Works offline only on", mixed: "Mixed reports on", fails: "Problems reported on", incompatible: "Incompatible on" },
+    toConfirm: "to be confirmed", toConfirmWord: "To be confirmed", seeDetails: "See the details", hideDetails: "Collapse", controlsHint: "Controls problems can often be fixed in the controller options of the GamePort app: the buttons of each game can be remapped there.", controlsOf: n => (n === 1 ? "1 player reports wrong controls" : `${n} players report wrong controls`), ofTotal: (n, total) => `${n} of ${total} say it works`, fewAnswers: n => (n === 1 ? "1 answer, to be confirmed" : `${n} answers, to be confirmed`), and: " and ",
     turn: t => turnWords(t, `Broke in ${t.brokeIn}`, `Fixed in ${t.fixedIn}`, `still works in ${t.stillIn}`),
     issuesTitle: "Problems reported by users:",
-    modelsTitle: "Detail by device", unknownModel: "Device not specified", moreModels: n => `${n} more`,
+    unknownModel: "Device not specified", moreModels: n => `${n} more`,
     perf: {
       title: "Performance", good: "Runs well on", mid: "Some drops on", bad: "Frequent drops on", unknown: "Device not named",
       state: { good: "Smooth", mid: "Some drops", bad: "Frequent drops" }, at: hz => `${hz} Hz`, other: "Other devices",
       size: { default: "default", forced: "tool such as QGO" }, percent: p => `${p}%`,
       sharpening: { on: "sharpening on", low: "sharpening low", medium: "sharpening medium", high: "sharpening high" },
-      lowest: v => `lowest ${v}`, runs: n => (n === 1 ? "1 run" : `${n} runs`), and: " and ",
-      note: "One line for each combination of settings the players ran. Lowest: frames per second during the slowest tenth of the time. Tool such as QGO: the picture size was set by an app or a setting of the device. From players who chose to send it.",
+      lowest: v => ["slowest tenth", `${v} fps`], runs: n => (n === 1 ? "1 run" : `${n} runs`), and: " and ",
+      note: "One line for each combination of settings the players ran. Slowest tenth: frames per second during the slowest tenth of the time, what the verdict is judged on. Tool such as QGO: the picture size was set by an app or a setting of the device. From players who chose to send it.",
     },
-    verdictTitle: "Player verdict", problemsTitle: "What can go wrong",
-    steadyLevel: { good: f => `Steady at ${f} fps`, mid: f => `Mostly steady at ${f} fps`, low: f => `Often drops below ${f} fps` },
-    steadyDetail: (pct, n) => `held ${pct}% of the play time, ${n} players`,
-    steadyExplain: "Frame rate: how much of the play time the game kept the rate the screen asked for (72, 90 or 120 fps, which players can change), without the headset showing old frames again. From players who chose to send it; each rate is counted apart.",
+    problemsTitle: "What can go wrong",
     issueLabels: { no_image: "nothing shows", flat_window: "flat window instead of VR", closes: "closes by itself", stuck_loading: "stuck on loading", no_controls: "controls missing or wrong", no_sound: "no sound", no_online: "cannot play online", slow: "slow or stuttering", no_passthrough: "no passthrough", visual: "broken image or colors", other: "other problems" },
     about: "About this game", rating: p => `${p}% of Steam reviews positive`, reviews: n => `${n.toLocaleString("en")} reviews`,
     release: "Released", developer: "Developer", frame: "Steam Frame", deck: "Steam Deck",
@@ -121,24 +121,24 @@ const TEXTS = {
     headsUp: "À savoir",
     reports: "Ce que rapportent les joueurs", reportsNone: "Aucun joueur n'a encore donné son avis sur ce jeu.",
     unreliable: "Peu de réponses pour l'instant : le résultat peut ne pas être fiable.",
-    countNames: { works: "Fonctionne", offline: "Hors ligne seulement", fails: "Ne fonctionne pas" },
+    countNames: { works: "Fonctionne", controls: "Fonctionne, mais pas les contrôles", offline: "Hors ligne seulement", fails: "Ne fonctionne pas" },
     fixed: (day, version) => version ? `Réglé en ${version}` : `Réglé le ${day}`,
     trend: t => (t.dir === "up" ? `Fonctionne mieux depuis ${t.since}` : `Fonctionne moins bien depuis ${t.since}`),
+    stale: (t, name) => `${t.old} votes négatifs sur ${name} sur ${t.total} datent d'avant la version ${t.since}, peut-être périmés.`,
+    recapVerb: { works: "Fonctionne sur", offline: "Fonctionne hors ligne seulement sur", mixed: "Avis partagés sur", fails: "Problèmes signalés sur", incompatible: "Incompatible sur" },
+    toConfirm: "à confirmer", toConfirmWord: "À confirmer", seeDetails: "Voir le détail", hideDetails: "Replier", controlsHint: "Les problèmes de commandes peuvent souvent se régler dans les options de manette de l'application GamePort : les boutons de chaque jeu y sont réassignables.", controlsOf: n => (n === 1 ? "1 joueur remonte des contrôles faux" : `${n} joueurs remontent des contrôles faux`), ofTotal: (n, total) => `${n} sur ${total} disent que ça marche`, fewAnswers: n => (n === 1 ? "1 réponse, à confirmer" : `${n} réponses, à confirmer`), and: " et ",
     turn: t => turnWords(t, `Régression en ${t.brokeIn}`, `Réglé en ${t.fixedIn}`, `fonctionne encore en ${t.stillIn}`),
     issuesTitle: "Problèmes remontés par les utilisateurs :",
-    modelsTitle: "Détail par appareil", unknownModel: "Appareil non précisé", moreModels: n => `${n} autres`,
+    unknownModel: "Appareil non précisé", moreModels: n => `${n} autres`,
     perf: {
       title: "Performances", good: "Tourne bien sur", mid: "Quelques chutes sur", bad: "Chutes fréquentes sur", unknown: "Device not named",
       state: { good: "Fluide", mid: "Quelques chutes", bad: "Chutes fréquentes" }, at: hz => `${hz} Hz`, other: "Autres appareils",
       size: { default: "défaut", forced: "outil type QGO" }, percent: p => `${p} %`,
       sharpening: { on: "netteté active", low: "netteté faible", medium: "netteté moyenne", high: "netteté forte" },
-      lowest: v => `au plus bas ${v}`, runs: n => (n === 1 ? "1 partie" : `${n} parties`), and: " et ",
-      note: "Une ligne par combinaison de réglages que les joueurs ont utilisée. Au plus bas : images par seconde pendant le dixième du temps le plus lent. Outil type QGO : la taille de l'image a été imposée par une application ou un réglage de l'appareil. D'après les joueurs qui ont choisi de l'envoyer.",
+      lowest: v => ["10 % les plus lents", `${v} fps`], runs: n => (n === 1 ? "1 partie" : `${n} parties`), and: " et ",
+      note: "Une ligne par combinaison de réglages que les joueurs ont utilisée. 10 % les plus lents : images par seconde pendant le dixième du temps le plus lent. Outil type QGO : la taille de l'image a été imposée par une application ou un réglage de l'appareil. D'après les joueurs qui ont choisi de l'envoyer.",
     },
-    verdictTitle: "Verdict des joueurs", problemsTitle: "Ce qui peut mal tourner",
-    steadyLevel: { good: f => `Fluide à ${f} fps`, mid: f => `Plutôt fluide à ${f} fps`, low: f => `Chutes fréquentes sous ${f} fps` },
-    steadyDetail: (pct, n) => `tenu ${pct} % du temps de jeu, ${n} joueurs`,
-    steadyExplain: "Fluidité : part du temps de jeu où le jeu a tenu la fréquence demandée par l'écran (72, 90 ou 120 fps, que les joueurs peuvent changer), sans que le casque réaffiche d'anciennes images. D'après les joueurs qui ont choisi de l'envoyer ; chaque fréquence est comptée à part.",
+    problemsTitle: "Ce qui peut mal tourner",
     issueLabels: { no_image: "rien ne s'affiche", flat_window: "fenêtre plate au lieu de la VR", closes: "se ferme tout seul", stuck_loading: "bloqué au chargement", no_controls: "commandes absentes ou fausses", no_sound: "pas de son", no_online: "impossible de jouer en ligne", slow: "lent ou saccadé", no_passthrough: "pas de transparence", visual: "image cassée ou couleurs fausses", other: "problèmes non référencés" },
     about: "À propos de ce jeu", rating: p => `${p} % d'avis positifs sur Steam`, reviews: n => `${n.toLocaleString("fr")} avis`,
     release: "Sortie", developer: "Développeur", frame: "Steam Frame", deck: "Steam Deck",
@@ -228,49 +228,21 @@ function turnWords(t, broke, fixed, still) {
   return t.stillIn ? `${fixed} \u00b7 ${still}` : fixed;
 }
 
-/** How steadily a model ran the game, for the players who sent it: one sentence for each frame rate the screens asked for (a player can change it), with the share of play time that held it. */
-function steadyNote(perf) {
-  const x = t();
-  const lines = [...perf.values()].sort((a, b) => b.n - a.n || b.target - a.target).map(p => {
-    const pct = Math.round(p.sum / p.n);
-    const level = pct >= 90 ? "good" : pct >= 70 ? "mid" : "low";
-    return `<span class="steady ${level}"><b>${esc(x.steadyLevel[level](p.target))}</b> ${esc(x.steadyDetail(pct, p.n))}</span>`;
-  });
-  return `<div class="steady-list">${lines.join("")}</div>`;
-}
-
 function modelsFor(appId, device) {
   const kind = state.summary.get(appId)?.devices?.[device];
   const found = new Map();
   for (const [model, c] of Object.entries(kind?.models ?? {})) {
     const label = c.name ?? model;
-    const entry = found.get(label) ?? { label, works: 0, offlineOnly: 0, fails: 0, issues: {} };
-    entry.works += c.works; entry.offlineOnly += c.offlineOnly; entry.fails += c.fails;
-    for (const [code, n] of Object.entries(c.issues ?? {})) entry.issues[code] = (entry.issues[code] ?? 0) + n;
-    // Two models that carry the same name share a line: their figures for the same frame rate are joined by the number of players of each.
-    for (const p of c.perf ?? []) {
-      entry.perf = entry.perf ?? new Map();
-      const joined = entry.perf.get(p.target) ?? { target: p.target, n: 0, sum: 0 };
-      joined.n += p.n;
-      joined.sum += p.pct * p.n;
-      entry.perf.set(p.target, joined);
-    }
+    const entry = found.get(label) ?? { label, works: 0, offlineOnly: 0, fails: 0, worksControls: 0 };
+    entry.works += c.works; entry.offlineOnly += c.offlineOnly; entry.fails += c.fails; entry.worksControls += c.worksControls ?? 0;
     found.set(label, entry);
   }
   const total = e => e.works + e.offlineOnly + e.fails;
   const rows = [...found.values()].sort((a, b) => total(b) - total(a) || a.label.localeCompare(b.label));
   // The answers that came without a model (an older version of the app) are what is left of the totals of this kind of device: shown as one line, so the lines add up.
   if (kind) {
-    const left = { label: t().unknownModel, works: kind.works - rows.reduce((n, e) => n + e.works, 0), offlineOnly: kind.offlineOnly - rows.reduce((n, e) => n + e.offlineOnly, 0), fails: kind.fails - rows.reduce((n, e) => n + e.fails, 0), issues: {} };
-    if (rows.length && total(left) > 0) rows.push(left);
-    // The problems the totals have and the lines do not say yet: only an answer that is not "it works" carries any, so they can belong to the one line that has such answers, and to no other. With several, nothing is guessed.
-    const owners = rows.filter(e => e.fails + e.offlineOnly > 0);
-    if (owners.length === 1) {
-      for (const [code, n] of Object.entries(kind.issues ?? {})) {
-        const rest = n - rows.reduce((m, e) => m + (e.issues[code] ?? 0), 0);
-        if (rest > 0) owners[0].issues[code] = (owners[0].issues[code] ?? 0) + rest;
-      }
-    }
+    const left = { label: t().unknownModel, unknown: true, works: kind.works - rows.reduce((n, e) => n + e.works, 0), offlineOnly: kind.offlineOnly - rows.reduce((n, e) => n + e.offlineOnly, 0), fails: kind.fails - rows.reduce((n, e) => n + e.fails, 0), worksControls: Math.max(0, (kind.worksControls ?? 0) - rows.reduce((n, e) => n + e.worksControls, 0)) };
+    if (total(left) > 0) rows.push(left);
   }
   return rows;
 }
@@ -609,7 +581,7 @@ function performancePanel(appId) {
     const low = l.low[0] === l.low[1] ? l.low[0] : `${l.low[0]}\u2013${l.low[1]}`;
     return `<div class="pf-row ${PERF_CLASS[l.state] || "g"}"><div class="pf-fps"><b>${l.fps}</b><span>fps</span></div>`
       + `<div class="pf-pills"><i class="k1">${PERF_ICONS.size}${esc(`${l.w}\u00d7${l.h} \u00b7 ${size}`)}</i><i class="k2">${PERF_ICONS.rate}${esc(x.at(l.hz))}</i>${l.sharpening && x.sharpening[l.sharpening] ? `<i class="k3">${PERF_ICONS.sharp}${esc(x.sharpening[l.sharpening])}</i>` : ""}</div>`
-      + `<div class="pf-low">${esc(x.lowest(low))}<em>${esc(x.runs(l.n))}</em></div></div>`;
+      + `<div class="pf-low">${x.lowest(low).map(p => `<span>${esc(p)}</span>`).join(" ")}<em>${esc(x.runs(l.n))}</em></div></div>`;
   };
   const card = d => `<div class="pf-card"><h3>${esc(d.name)}</h3>${d.lines.map(row).join("")}</div>`;
   const brandName = b => (b.brand === "Other devices" ? x.other : b.brand);
@@ -633,6 +605,7 @@ const RP_ICONS = {
   works: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
   offline: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c2.9-2.9 6.8-4 10.6-3.3l1.8-1.8C10.6 4.7 5.4 5.6 1 9zm20 0c-.9-.9-1.9-1.6-3-2.2L16.5 8.3c.9.4 1.7 1 2.5 1.7l2-1zM5 13l2 2a7 7 0 019.2-.7l1.5-1.5A9 9 0 005 13zM2.1 2.1L.7 3.5l5.4 5.4 1.5 1.5 1.5 1.5 8.9 8.9 1.4-1.4L2.1 2.1zM9 17l3 3 3-3a4.2 4.2 0 00-6 0z"/></svg>',
   fails: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm5 13.6L15.6 17 12 13.4 8.4 17 7 15.6 10.6 12 7 8.4 8.4 7 12 10.6 15.6 7 17 8.4 13.4 12z"/></svg>',
+  controls: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 8.4A4 4 0 0018.5 7h-13a4 4 0 00-3.9 4.9l1 4.7A3 3 0 005.5 19a3 3 0 002.4-1.2L9 16h6l1.1 1.8A3 3 0 0018.5 19a3 3 0 002.9-2.4l1-4.7a4 4 0 00-.8-3.5zM9 12H7.5v1.5h-1.5V12H4.5v-1.5H6V9h1.5v1.5H9V12zm6.5.5a1 1 0 110-2 1 1 0 010 2zm2.5 2a1 1 0 110-2 1 1 0 010 2z"/></svg>',
   fix: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>',
   up: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6l2.3 2.3-4.9 4.9-4-4L2 16.6 3.4 18l6-6 4 4 6.3-6.3L22 12V6z"/></svg>',
   down: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 18l2.3-2.3-4.9-4.9-4 4L2 7.4 3.4 6l6 6 4-4 6.3 6.3L22 12v6z"/></svg>',
@@ -646,58 +619,91 @@ const RP_ISSUES = {
   other: ["#9aa4b5", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18h2v-2h-2v2zm1-16a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm0-14a4 4 0 00-4 4h2a2 2 0 114 0c0 2-3 1.800-3 5h2c0-2.200 3-2.500 3-5a4 4 0 00-4-4z"/></svg>'],
 };
 const RP_DEFAULT_ISSUE = ["#ef6b6b", RP_ISSUES.closes[1]];
-const RP_DOT = { works: "g", offline: "a", mixed: "a", fails: "r", incompatible: "r", none: "n" };
 
 /**
  * What the players report, one tab for each kind of device that answered: the verdict as one bar (with the counts in it), what went wrong, when it was fixed or is trending, and the
- * devices folded. [kinds] come from renderGame. What the developer's list says is shown as banners: what only warns, and what is not for one kind of device, above the panel; what blocks
- * one kind of device, at the top of its tab.
+ * devices folded. [kinds] come from renderGame. The developer's list (incompatible, to know) is not shown here: renderGame puts it as alerts at the top of the page.
  */
 function reportsPanel(g, kinds, overall, kindsAnswered, noteOf, blockedNow, warningsNow) {
   const x = t();
   const kindOf = line => (line.devices || []).map(kindOfName);
-  const tabKinds = new Set(kinds.map(k => k.d));
-  // A line that names kinds that have no tab here is shown above, like one that names none.
-  const inTab = line => kindOf(line).length && kindOf(line).some(d => tabKinds.has(d));
-  const above = [...blockedNow.filter(l => !inTab(l)).map(l => noteOf(l, true)), ...warningsNow.map(l => noteOf(l, false))].join("");
   const title = `<h2>${esc(x.reports)}${overall ? ` <span class="lvl lv-${overall.level}">${ICONS[overall.level]}${esc(x.levels[overall.level])}</span>` : ""}</h2>`;
   const unreliableOverall = overall && overall.unreliable ? `<p class="warn inline"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</p>` : "";
   const notYet = g.installable || g.channelOnly ? "" : `<p>${esc(x.notYet)}</p>`;
-  if (!kinds.length) return `${above ? `<div class="rp-above">${above}</div>` : ""}<div class="cols one"><section class="panel">${title}<p>${esc(x.reportsNone)}</p>${notYet}</section></div>`;
-  const blockedFor = k => blockedNow.filter(l => !kindOf(l).length ? false : kindOf(l).includes(k.d));
+  if (!kinds.length) return `<div class="cols one"><section class="panel">${title}<p>${esc(x.reportsNone)}</p>${notYet}</section></div>`;
   const levelOf = k => (blockedNow.some(l => !kindOf(l).length || kindOf(l).includes(k.d)) ? "incompatible" : k.level);
-  const panel = (k, i) => {
+  const MAX_TILES = 12;
+  const brand = k => {
     const level = levelOf(k);
+    const blocked = level === "incompatible";
     const c = k.c;
-    const segments = [["works", c.works], ["offline", c.offlineOnly], ["fails", c.fails]].filter(([, n]) => n);
-    const bar = segments.map(([key, n]) => `<div class="rp-s ${key}" style="flex:${n} 1 0">${RP_ICONS[key === "offline" ? "offline" : key === "fails" ? "fails" : "works"]}<b>${n}</b></div>`).join("");
+    // "Works, but not the controls" is part of "works" in the totals: shown apart, as the console does.
+    const wc = Math.min(c.worksControls ?? 0, c.works);
+    const segments = [["works", c.works - wc], ["controls", wc], ["offline", c.offlineOnly], ["fails", c.fails]].filter(([, n]) => n);
+    const bar = segments.map(([key, n]) => `<div class="rp-s ${key}" style="flex:${n} 1 0">${RP_ICONS[key === "offline" ? "offline" : key === "fails" ? "fails" : key === "controls" ? "controls" : "works"]}<b>${n}</b></div>`).join("");
     const legend = segments.map(([key]) => `<span class="${key}"><i></i><em>${esc(x.countNames[key])}</em></span>`).join("");
     const issues = [...k.reported].sort((a, b) => (a[0] === "other") - (b[0] === "other") || b[1] - a[1]);
-    const tiles = issues.map(([code, n]) => {
-      const [color, icon] = RP_ISSUES[code] ?? (code === "other" ? RP_ISSUES.other : RP_DEFAULT_ISSUE);
-      return `<span class="rp-tile" style="--k:${color}"><span class="rp-ti">${icon}</span><b>${n}</b><span>${esc(x.issueLabels[code] ?? code)}</span></span>`;
-    }).join("");
-    const pills = k.fixedNote;
-    const doubt = k.v && k.v.unreliable && kindsAnswered < 2 ? `<span class="warn"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</span>` : "";
-    return `<div class="rp-p" role="tabpanel" data-i="${i}"${i ? " hidden" : ""}>${blockedFor(k).map(l => noteOf(l, true)).join("")}
-      <div class="rp-v"><div class="rp-vh"><span>${esc(x.verdictTitle)}</span><span class="lvl lv-${level}">${ICONS[level === "incompatible" ? "fails" : level]}${esc(x.levels[level])}</span></div><div class="rp-b">${bar}</div><div class="rp-n">${legend}</div>${doubt}</div>
-      ${tiles || pills ? `<div class="rp-q"><span>${esc(x.problemsTitle)}</span>${pills ? `<span class="rp-pills">${pills}</span>` : ""}</div>` : ""}
-      ${tiles ? `<div class="rp-tiles">${tiles}</div>` : ""}
-      ${k.models}</div>`;
+    // For each problem, the models whose players ticked it, so it reads by model.
+    const byCode = {};
+    for (const [model, mc] of Object.entries(state.summary.get(g.appid)?.devices?.[k.d]?.models ?? {})) {
+      for (const [code, n] of Object.entries(mc.issues ?? {})) {
+        const label = mc.name ?? model;
+        byCode[code] = byCode[code] ?? new Map();
+        byCode[code].set(label, (byCode[code].get(label) ?? 0) + n);
+      }
+    }
+    const problems = issues.map(([code, n]) => issueTile(code, n, x, byCode[code])).join("");
+    const trend = k.trend ? `<span class="rp-trend ${esc(k.trend.dir)}">${k.trend.dir === "up" ? RP_ICONS.up : RP_ICONS.down}${esc(x.trend(k.trend))}</span>` : "";
+    const shown = k.answered.slice(0, MAX_TILES);
+    const more = k.answered.length - shown.length;
+    const models = shown.length ? `<div class="pf-tiles">${shown.map(e => modelTile(e, blocked)).join("")}</div>${more > 0 ? `<p class="rp-more">${esc(x.moreModels(more))}</p>` : ""}` : "";
+    const doubt = k.v && k.v.unreliable && kindsAnswered < 2 ? `<p class="warn inline"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</p>` : "";
+    return `<div class="rp-blk" tabindex="0" role="button" aria-expanded="false"><div class="rp-bh"><h3>${esc(x.devices[k.d])}</h3><span class="lvl lv-${level}">${ICONS[level === "incompatible" ? "fails" : level]}${esc(x.levels[level])}</span><span class="rp-sp"></span>${k.fixedNote}${trend}</div>`
+      + `${models}<div class="rp-fold"><div class="rp-fold-in"><div class="rp-b">${bar}</div><div class="rp-n">${legend}</div>${k.stale ? `<p class="rp-stale">${esc(x.stale(k.stale, x.devices[k.d]))}</p>` : ""}${doubt}`
+      + `${problems ? `<div class="rp-q"><span>${esc(x.problemsTitle)}</span></div><div class="rp-tiles">${problems}</div>` : ""}</div></div><button type="button" class="rp-toggle" aria-expanded="false"><span class="t-more">${esc(x.seeDetails)}</span><span class="t-less">${esc(x.hideDetails)}</span><span class="rp-chev" aria-hidden="true"></span></button></div>`;
   };
-  const tabs = kinds.length > 1
-    ? `<div class="rp-tabs" role="tablist">${kinds.map((k, i) => `<button type="button" class="rp-tab" role="tab" data-i="${i}" aria-selected="${i === 0}"><i class="rp-d ${RP_DOT[levelOf(k)] || "n"}"></i>${esc(x.devices[k.d])}</button>`).join("")}</div>`
-    : "";
-  return `${above ? `<div class="rp-above">${above}</div>` : ""}<div class="cols one"><section class="panel rp">${title}${unreliableOverall}${tabs}${kinds.map(panel).join("")}${notYet}</section></div>`;
+  // Right under the sentence, only when votes report a controls problem: it is often fixable in the app's controller options.
+  const hasControls = kinds.some(k => (k.c.worksControls ?? 0) > 0 || k.reported.some(([code]) => code === "no_controls"));
+  const hint = hasControls ? `<p class="rp-info"><span aria-hidden="true">${RP_ICONS.controls}</span><span>${esc(x.controlsHint)}</span></p>` : "";
+  return `<div class="cols one"><section class="panel rp">${title}${unreliableOverall}${compatHeadline(kinds, levelOf)}${hint}${kinds.map(brand).join("")}${notYet}</section></div>`;
 }
 
-/** Switches the kind of device shown under the tabs of the reports panel. */
-function wireReportTabs() {
-  const view = document.getElementById("view");
-  view.querySelectorAll(".rp-tab").forEach(tab => tab.addEventListener("click", () => {
-    view.querySelectorAll(".rp-tab").forEach(o => o.setAttribute("aria-selected", String(o === tab)));
-    view.querySelectorAll(".rp-p").forEach(p => { p.hidden = p.dataset.i !== tab.dataset.i; });
-  }));
+/** A problem players ticked, as a coloured tile with its icon and how many: the same everywhere on the page. */
+function issueTile(code, n, x, models) {
+  const [color, icon] = RP_ISSUES[code] ?? (code === "other" ? RP_ISSUES.other : RP_DEFAULT_ISSUE);
+  const chips = models ? [...models].sort((a, b) => b[1] - a[1]).map(([label, m]) => `<i>${esc(label)}<b>${m}</b></i>`).join("") : "";
+  return `<span class="rp-pg" style="--k:${color}"><span class="rp-tile"><span class="rp-ti">${icon}</span><b>${n}</b><span>${esc(x.issueLabels[code] ?? code)}</span></span>${chips ? `<span class="rp-mods">${chips}</span>` : ""}</span>`;
+}
+
+/** The answer at a glance, in one short sentence: where it works, where there are problems, where it is not compatible, by kind of device. [levelOf] gives the level of a kind. */
+function compatHeadline(kinds, levelOf) {
+  const x = t();
+  const css = { works: "g", offline: "a", mixed: "a", fails: "r", incompatible: "r" };
+  const join = list => (list.length > 1 ? `${list.slice(0, -1).join(", ")}${x.and}${list[list.length - 1]}` : list[0]);
+  const groups = {};
+  for (const k of kinds) {
+    const level = levelOf(k);
+    (groups[level] ??= []).push(k.v && k.v.unreliable && level !== "incompatible" ? `${x.devices[k.d]} (${x.toConfirm})` : x.devices[k.d]);
+  }
+  const parts = ["works", "offline", "mixed", "fails", "incompatible"].filter(l => groups[l]).map(l => `<b class="${css[l]}">${esc(x.recapVerb[l])}</b> ${esc(join(groups[l]))}.`);
+  return parts.length ? `<p class="pf-verdict one">${parts.join(" ")}</p>` : "";
+}
+
+/** One coloured tile for a device that answered: how it fares and how many of its players say it works. Violet when most of those who say it works have the controls wrong; dimmed with
+ * fewer than MIN_PLAYERS answers; red for every device of a kind the developer's list blocks. */
+function modelTile(e, blocked) {
+  const x = t();
+  const css = { works: "g", offline: "a", mixed: "a", fails: "r", incompatible: "r", controls: "v", none: "n" };
+  const total = e.works + e.offlineOnly + e.fails;
+  const few = total < MIN_PLAYERS;
+  const v = verdict({ works: e.works, offlineOnly: e.offlineOnly, fails: e.fails });
+  let level = blocked ? "incompatible" : v ? v.level : "none";
+  // Whatever the colour (even with few answers), a gamepad and the count tell how many of them have the controls wrong.
+  const withControls = !blocked && (e.worksControls ?? 0) > 0;
+  const state = few && !e.unknown ? x.toConfirmWord : e.unknown && level !== "incompatible" ? "" : x.levels[level];
+  const note = few && !e.unknown ? x.fewAnswers(total) : level === "incompatible" ? "" : x.ofTotal(e.works + e.offlineOnly, total);
+  const ctl = withControls ? `<div class="hn ctl">${RP_ICONS.controls}${esc(x.controlsOf(e.worksControls))}</div>` : "";
+  return `<div class="pf-tile ${css[level]}${few || e.unknown ? " dim" : ""}"><div class="ico">${PERF_ICONS.device}</div><div class="nm">${esc(e.label)}</div><div class="st">${esc(state)}</div><div class="hn">${esc(note)}</div>${ctl}</div>`;
 }
 
 function renderGame(id) {
@@ -728,6 +734,8 @@ function renderGame(id) {
   };
   const blockedLinesNow = blockedLines(g.appid, state.device);
   const warningLinesNow = warningLines(g.appid, state.device);
+  // What the developer's list says is an alert at the top of the page, under the header: the red ones (the game does not run) first, then what is only to be known.
+  const topBanners = [...blockedLinesNow.map(l => noteOf(l, true)), ...warningLinesNow.map(l => noteOf(l, false))].join("");
   // Every channel of Steam that holds an Android build, the public one first: a game says where its Android version is (the public channel, test channels, or only those).
   const channelsPanel = g.channels && g.channels.length
     ? `<div class="cols one"><section class="panel channels">
@@ -741,7 +749,6 @@ function renderGame(id) {
       </section></div>`
     : "";
   // What players report and the devices that answered are shown once, under each kind of device, not again under "all devices"; the doubt about few answers under "all devices" when there are several kinds.
-  const MAX_MODELS_SHOWN = 30;
   const kindsAnswered = DEVICES.filter(d => d !== "all" && countsFor(g.appid, d)).length;
   // The totals for all devices are not a card of their own: each kind of device has its own, and with several the overall verdict sits in the title of the section.
   const overall = kindsAnswered >= 2 ? verdict(countsFor(g.appid, "all")) : null;
@@ -758,24 +765,13 @@ function renderGame(id) {
     const turn = state.summary.get(g.appid)?.devices?.[d]?.turn;
     const turnText = turn ? x.turn(turn) : "";
     const trend = state.summary.get(g.appid)?.devices?.[d]?.trend;
-    const trendNote = trend ? `<span class="rp-trend ${esc(trend.dir)}">${trend.dir === "up" ? RP_ICONS.up : RP_ICONS.down}${esc(x.trend(trend))}</span>` : "";
+    const stale = state.summary.get(g.appid)?.devices?.[d]?.stale;
     const fixedNote = (turnText
       ? `<span class="rp-fix">${RP_ICONS.fix}${esc(turnText)}</span>`
-      : fixes.map(f => `<span class="rp-fix">${RP_ICONS.fix}${esc(x.fixed(f.day, f.version))}</span>`).join("")) + trendNote;
+      : fixes.map(f => `<span class="rp-fix">${RP_ICONS.fix}${esc(x.fixed(f.day, f.version))}</span>`).join(""));
     const reported = d === "all" ? [] : issuesFor(g.appid, d);
-    // One line per device that answered, folded: what each said and the problems it ticked.
     const answered = modelsFor(g.appid, d);
-    const shownModels = answered.slice(0, MAX_MODELS_SHOWN);
-    const modelRow = e => {
-      const mv = verdict({ works: e.works, offlineOnly: e.offlineOnly, fails: e.fails });
-      const level = mv ? mv.level : "none";
-      const codes = Object.entries(e.issues).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      return `<div class="mrow"><span class="lvl mico lv-${level}" title="${esc(x.levels[level])}" role="img" aria-label="${esc(x.levels[level])}">${ICONS[level]}</span><span class="mname">${esc(e.label)}</span>${codes.length ? `<span class="issues-list">${codes.map(([code, n]) => `<span class="issue">${esc(x.issueLabels[code] ?? code)}${n > 1 ? `<b>${n}</b>` : ""}</span>`).join("")}</span>` : ""}${e.perf ? steadyNote(e.perf) : ""}</div>`;
-    };
-    const models = answered.length
-      ? `<details class="by-model"><summary>${esc(x.modelsTitle)} (${answered.length})</summary>${shownModels.map(modelRow).join("")}${answered.length > shownModels.length ? `<div class="mmore">${esc(x.moreModels(answered.length - shownModels.length))}</div>` : ""}${answered.some(e => e.perf) ? `<div class="mmore steady-explain">${esc(x.steadyExplain)}</div>` : ""}</details>`
-      : "";
-    return { d, level, c, v, fixedNote, reported, models };
+    return { d, level, c, v, fixedNote, trend, stale, reported, answered };
   }).filter(Boolean);
   const verdictLabel = k => x.verdicts[k] ?? k;
   const pills = [
@@ -802,12 +798,12 @@ function renderGame(id) {
         <div class="meta">${g.developer?.length ? `<span>${esc(x.developer)}: ${esc(g.developer.join(", "))}</span>` : ""}${g.release ? `<span>${esc(x.release)}: ${esc(formatDay(g.release))}</span>` : ""}</div>
         <div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div></div>
     </section>
+    ${topBanners ? `<div class="rp-above">${topBanners}</div>` : ""}
     <section class="panel how"><h2>${esc(x.howTitle)}</h2><p>${esc(x.how)}</p></section>
     ${reportsPanel(g, kinds, overall, kindsAnswered, noteOf, blockedLinesNow, warningLinesNow)}
     ${performancePanel(g.appid)}
     ${channelsPanel}`;
   wirePerformanceTabs();
-  wireReportTabs();
   window.scrollTo(0, 0);
 }
 
@@ -866,4 +862,28 @@ load().then(route).catch(() => {
   // Opened as a file, a browser refuses to read the data next to the page: the site has to be served (see the README).
   const hint = location.protocol === "file:" ? "The page has to be served, not opened as a file: run scripts/fetch_data.sh, then python3 -m http.server in the site folder." : "Try again later.";
   document.getElementById("view").innerHTML = `<p class="empty">The list could not be read. ${hint}</p>`;
+});
+
+// A block of the reports opens when the pointer is over it (CSS) and stays open once clicked; only the button shown at its foot folds it back (and the pointer has to leave before it opens again).
+document.addEventListener("click", ev => {
+  if (ev.target.closest("a")) return;
+  const blk = ev.target.closest(".rp-blk");
+  if (!blk) return;
+  // Folding is always an explicit click on the button; a click anywhere else only keeps the block open.
+  const fold = Boolean(ev.target.closest(".rp-toggle")) && (blk.classList.contains("open") || (blk.matches(":hover") && !blk.classList.contains("shut") && !window.matchMedia("(hover: none)").matches));
+  const open = !fold;
+  blk.classList.toggle("open", open);
+  blk.classList.toggle("shut", fold);
+  blk.querySelector(".rp-toggle").setAttribute("aria-expanded", String(open));
+  blk.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("mouseout", ev => {
+  const blk = ev.target.closest && ev.target.closest(".rp-blk");
+  if (blk && !blk.contains(ev.relatedTarget)) blk.classList.remove("shut");
+});
+document.addEventListener("keydown", ev => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("rp-blk")) {
+    ev.preventDefault();
+    ev.target.click();
+  }
 });
