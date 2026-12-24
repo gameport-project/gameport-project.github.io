@@ -31,7 +31,7 @@ const TEXTS = {
     sinceDay: "since", updatedDay: "updated",
     demo: "Demo", fullGameGp: "Full game on GamePort", fullGameSteam: "Full game on Steam", demoGp: "Demo on GamePort", demoSteam: "Demo on Steam", demoOf: "Demo of", hasDemo: "A demo is available", tryDemo: "Try the demo",
     search: "Search games", all: "All", vr: "VR", flat: "Flat",
-    devices: { all: "All devices", quest: "Quest", pico: "Pico", phone: "Phone", tablet: "Tablet", other: "Other" },
+    devices: { all: "All devices", quest: "Quest", pico: "Pico", samsung: "Samsung", phone: "Phone", tablet: "Tablet", other: "Other" },
     compat: { all: "Any report", works: "Works", issues: "Problems", none: "No report" },
     sort: "Sort", sorts: { reports: "Reports first", name: "Name", rating: "Rating", recent: "Newest" },
     shown: (n, total) => (n === total ? `${total} game${total === 1 ? "" : "s"}` : `${n} of ${total} game${total === 1 ? "" : "s"}`),
@@ -104,7 +104,7 @@ const TEXTS = {
     sinceDay: "depuis le", updatedDay: "mise à jour le",
     demo: "Démo", fullGameGp: "Jeu complet sur GamePort", fullGameSteam: "Jeu complet sur Steam", demoGp: "Démo sur GamePort", demoSteam: "Démo sur Steam", demoOf: "Démo de", hasDemo: "Une démo est disponible", tryDemo: "Essayer la démo",
     search: "Rechercher un jeu", all: "Tous", vr: "VR", flat: "Plat",
-    devices: { all: "Tous les appareils", quest: "Quest", pico: "Pico", phone: "Téléphone", tablet: "Tablette", other: "Autre" },
+    devices: { all: "Tous les appareils", quest: "Quest", pico: "Pico", samsung: "Samsung", phone: "Téléphone", tablet: "Tablette", other: "Autre" },
     compat: { all: "Tout rapport", works: "Fonctionne", issues: "Problèmes", none: "Sans rapport" },
     sort: "Tri", sorts: { reports: "Rapports d'abord", name: "Nom", rating: "Note", recent: "Récents" },
     shown: (n, total) => (n === total ? `${total} jeu${total > 1 ? "x" : ""}` : `${n} jeu${n > 1 ? "x" : ""} sur ${total}`),
@@ -150,7 +150,7 @@ const TEXTS = {
   },
 };
 
-const DEVICES = ["all", "quest", "pico", "phone", "tablet", "other"];
+const DEVICES = ["all", "quest", "pico", "samsung", "phone", "tablet", "other"];
 const MIN_PLAYERS = 3;
 /* The catalog marks an app adult from all its tags, its age and Steam's content descriptors (a demo with no tags included). The store tags of nudity and sexual content
    (Nudity, Sexual Content, NSFW, Hentai) still count for a catalog file that has no mark yet. */
@@ -256,12 +256,13 @@ function countsFor(appId, device) {
 
 const RANK = { works: 0, offline: 1, mixed: 2, fails: 3, incompatible: 4 };
 
-/** The kind of device a name in the list stands for: a kind as it is (quest, pico...), a Quest or a Pico by its name, else nothing (a phone model is only known by its code). */
+/** The kind of device a name in the list stands for: a kind as it is (quest, pico...), a Quest, a Pico or a Samsung headset by its name, else nothing (a phone model is only known by its code). */
 function kindOfName(name) {
   const n = String(name).trim().toLowerCase();
   if (DEVICES.includes(n) && n !== "all") return n;
   if (n.startsWith("meta quest") || n.startsWith("quest") || n.startsWith("oculus")) return "quest";
   if (n.startsWith("pico")) return "pico";
+  if (n.startsWith("samsung galaxy xr") || n.startsWith("galaxy xr")) return "samsung";
   return null;
 }
 
