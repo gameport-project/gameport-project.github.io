@@ -71,6 +71,7 @@ const TEXTS = {
     release: "Released", developer: "Developer", frame: "Steam Frame", deck: "Steam Deck",
     verdicts: { verified: "verified", playable: "playable", unsupported: "unsupported", unknown: "unknown" },
     steam: "Open on Steam", notYet: "The Android version is not published yet.",
+    gone: { store: "This game is no longer on the Steam store.", android: "The Android version of this game is no longer available on Steam.", both: "This game is no longer on the Steam store, and its Android version is no longer available.", unknown: "This game is no longer fully available on Steam." },
     howTitle: "How to read this", how: "A game is said to work when three quarters of the players of the same kind of device could play it. With only a few answers (under 3), the result may not be reliable. Offline only means that most of them could play only without the network. Prices and installs are in the app.",
     notFound: "This game is not in the catalog.",
     foot: "GamePort is an independent community project, not made by or affiliated with Valve, Meta or Pico. The list comes from a public catalog and is refreshed every few hours.",
@@ -144,6 +145,7 @@ const TEXTS = {
     release: "Sortie", developer: "Développeur", frame: "Steam Frame", deck: "Steam Deck",
     verdicts: { verified: "vérifié", playable: "jouable", unsupported: "non pris en charge", unknown: "inconnu" },
     steam: "Ouvrir sur Steam", notYet: "La version Android n'est pas encore publiée.",
+    gone: { store: "Ce jeu n'est plus sur la boutique Steam.", android: "La version Android de ce jeu n'est plus disponible sur Steam.", both: "Ce jeu n'est plus sur la boutique Steam, et sa version Android n'est plus disponible.", unknown: "Ce jeu n'est plus entièrement disponible sur Steam." },
     howTitle: "Comment lire ces rapports", how: "Un jeu est dit fonctionnel quand les trois quarts des joueurs du même type d'appareil ont pu y jouer. Avec seulement quelques réponses (moins de 3), le résultat peut ne pas être fiable. Hors ligne seulement veut dire que la plupart n'ont pu jouer que sans le réseau. Les prix et les installations sont dans l'application.",
     notFound: "Ce jeu n'est pas dans le catalogue.",
     foot: "GamePort est un projet communautaire indépendant, non conçu par Valve, Meta ou Pico ni affilié à eux. La liste vient d'un catalogue public et se met à jour toutes les quelques heures.",
@@ -630,7 +632,8 @@ function reportsPanel(g, kinds, overall, kindsAnswered, noteOf, blockedNow, warn
   const kindOf = line => (line.devices || []).map(kindOfName);
   const title = `<h2>${esc(x.reports)}${overall ? ` <span class="lvl lv-${overall.level}">${ICONS[overall.level]}${esc(x.levels[overall.level])}</span>` : ""}</h2>`;
   const unreliableOverall = overall && overall.unreliable ? `<p class="warn inline"><span class="warn-mark" aria-hidden="true">${ICONS.exclaim}</span>${esc(x.unreliable)}</p>` : "";
-  const notYet = g.installable || g.channelOnly ? "" : `<p>${esc(x.notYet)}</p>`;
+  // A game the catalog marks as gone is no longer in the list, but its page still opens from an old link: it says what is gone, never that the game is to come.
+  const notYet = g.delisted ? `<p>${esc(x.gone[g.delistedReason] ?? x.gone.unknown)}</p>` : g.installable || g.channelOnly ? "" : `<p>${esc(x.notYet)}</p>`;
   if (!kinds.length) return `<div class="cols one"><section class="panel">${title}<p>${esc(x.reportsNone)}</p>${notYet}</section></div>`;
   const levelOf = k => (blockedNow.some(l => !kindOf(l).length || kindOf(l).includes(k.d)) ? "incompatible" : k.level);
   const MAX_TILES = 12;
@@ -738,7 +741,7 @@ function renderGame(id) {
   // What the developer's list says is an alert at the top of the page, under the header: the red ones (the game does not run) first, then what is only to be known.
   const topBanners = [...blockedLinesNow.map(l => noteOf(l, true)), ...warningLinesNow.map(l => noteOf(l, false))].join("");
   // Every channel of Steam that holds an Android build, the public one first: a game says where its Android version is (the public channel, test channels, or only those).
-  const channelsPanel = g.channels && g.channels.length
+  const channelsPanel = !g.delisted && g.channels && g.channels.length
     ? `<div class="cols one"><section class="panel channels">
         <h2>${esc(x.channelsTitle)}${g.channelOnly ? ` <span class="lvl lv-mixed">${esc(x.channelOnlyBadge)}</span>` : ""}</h2>
         <p>${esc(g.channelOnly ? x.channelOnlyIntro : x.channelsIntro)}</p>
@@ -790,7 +793,7 @@ function renderGame(id) {
       <div class="head-actions">
         <div class="grp">${gameportLinks}</div>
         <div class="grp">
-        ${g.store ? `<a class="btn steam" href="${esc(g.store)}">${STEAM_ICON}${esc(x.steam)}</a>` : ""}
+        ${g.store && !["store", "both"].includes(g.delistedReason) ? `<a class="btn steam" href="${esc(g.store)}">${STEAM_ICON}${esc(x.steam)}</a>` : ""}
         <a class="btn" href="https://steamdb.info/app/${g.appid}/">${STEAMDB_ICON}SteamDB</a>
         ${steamLinks}
         </div>
@@ -840,7 +843,8 @@ async function load() {
   if (!catalog.apps || !catalog.apps.length) throw new Error("the catalog is empty");
   // Everything whose Android version is published (games, demos, betas, applications): the ones that are only announced are not listed.
   // A game whose Android version is only on a test channel of Steam is listed too, with that said on it.
-  state.games = catalog.apps.filter(a => a.installable || a.channelOnly);
+  // One the catalog marks as gone from Steam is not.
+  state.games = catalog.apps.filter(a => !a.delisted && (a.installable || a.channelOnly));
   state.byId = new Map(catalog.apps.map(a => [a.appid, a]));
   state.summary = new Map((summary.games || []).map(g => [g.appId, g]));
   state.performance = new Map(Object.entries(performance.games || {}).map(([id, brands]) => [Number(id), brands]));
