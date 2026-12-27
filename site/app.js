@@ -33,7 +33,7 @@ const TEXTS = {
     search: "Search games", all: "All", vr: "VR", flat: "Flat",
     devices: { all: "All devices", quest: "Quest", pico: "Pico", samsung: "Samsung", phone: "Phone", tablet: "Tablet", other: "Other" },
     compat: { all: "Any report", works: "Works", issues: "Problems", none: "No report" },
-    sort: "Sort", sorts: { reports: "Reports first", name: "Name", rating: "Rating", recent: "Newest" },
+    sort: "Sort", sorts: { reports: "Reports first", votes: "Most votes", name: "Name", rating: "Steam rating", recent: "Newest" },
     shown: (n, total) => (n === total ? `${total} game${total === 1 ? "" : "s"}` : `${n} of ${total} game${total === 1 ? "" : "s"}`),
     empty: "No game matches.", soon: "Soon", back: "All games",
     compatEmpty: {
@@ -107,7 +107,7 @@ const TEXTS = {
     search: "Rechercher un jeu", all: "Tous", vr: "VR", flat: "Plat",
     devices: { all: "Tous les appareils", quest: "Quest", pico: "Pico", samsung: "Samsung", phone: "Téléphone", tablet: "Tablette", other: "Autre" },
     compat: { all: "Tout rapport", works: "Fonctionne", issues: "Problèmes", none: "Sans rapport" },
-    sort: "Tri", sorts: { reports: "Rapports d'abord", name: "Nom", rating: "Note", recent: "Récents" },
+    sort: "Tri", sorts: { reports: "Rapports d'abord", votes: "Plus de votes", name: "Nom", rating: "Note Steam", recent: "Récents" },
     shown: (n, total) => (n === total ? `${total} jeu${total > 1 ? "x" : ""}` : `${n} jeu${n > 1 ? "x" : ""} sur ${total}`),
     empty: "Aucun jeu ne correspond.", soon: "Bientôt", back: "Tous les jeux",
     compatEmpty: {
@@ -290,6 +290,23 @@ function standing(g, device) {
   return verdict(countsFor(g.appid, device));
 }
 
+/** How many players answered for a game on a kind of device, whatever they said: the answers also count for a game on the developer's list, which [standing] gives as 0. */
+function votesFor(appid, device) {
+  return verdict(countsFor(appid, device))?.total ?? 0;
+}
+
+/** The share of positive Steam reviews that can be relied on: the lower bound of the Wilson interval at 95 %, so a few perfect reviews do not pass hundreds of very good ones. -1 without reviews. */
+function ratingScore(percent, count) {
+  if (percent == null || !(count > 0)) return -1;
+  const z = 1.96, p = percent / 100, z2 = z * z;
+  return (p + z2 / (2 * count) - z * Math.sqrt((p * (1 - p) + z2 / (4 * count)) / count)) / (1 + z2 / count);
+}
+
+/** The order of two games by Steam rating, the best first, then the most reviewed; 0 when nothing tells them apart. */
+function compareRating(a, b) {
+  return ratingScore(b.reviewPercent, b.reviewCount) - ratingScore(a.reviewPercent, a.reviewCount) || (b.reviewCount ?? 0) - (a.reviewCount ?? 0);
+}
+
 /* The games the filters keep, sorted. [withLevel] false leaves out the verdict picked among the pills, so they can keep counting what each one would show. */
 function visible(withLevel = true, withCompat = true) {
   const q = state.query.trim().toLowerCase();
@@ -310,7 +327,8 @@ function visible(withLevel = true, withCompat = true) {
   const byName = (a, b) => a.name.localeCompare(b.name, state.lang);
   const key = g => standing(g, state.device);
   if (state.sort === "name") list.sort(byName);
-  else if (state.sort === "rating") list.sort((a, b) => (b.reviewPercent ?? -1) - (a.reviewPercent ?? -1) || byName(a, b));
+  else if (state.sort === "rating") list.sort((a, b) => compareRating(a, b) || byName(a, b));
+  else if (state.sort === "votes") list.sort((a, b) => votesFor(b.appid, state.device) - votesFor(a.appid, state.device) || byName(a, b));
   else if (state.sort === "recent") list.sort((a, b) => (b.androidSince ?? "").localeCompare(a.androidSince ?? "") || byName(a, b));
   else list.sort((a, b) => {
     const va = key(a), vb = key(b);
